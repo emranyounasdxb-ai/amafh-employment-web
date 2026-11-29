@@ -44,7 +44,36 @@ export function MotionExperience() {
     const marks = new Set<HTMLElement>();
     const visible = new Set<HTMLElement>();
     let frame = 0;
-    let phase = 0;
+    const driftProperties = [
+      "--brand-phase",
+      "--brand-duration",
+      ...[1, 2, 3].flatMap((point) =>
+        ["x", "y", "r"].map((axis) => `--brand-drift-${axis}-${point}`),
+      ),
+    ];
+    function random(min: number, max: number) {
+      return min + Math.random() * (max - min);
+    }
+    function wander(element: HTMLElement) {
+      const direction = Math.random() < 0.5 ? -1 : 1;
+      const points = [
+        [direction * random(0.5, 1), random(-1, -0.5), random(0.3, 1)],
+        [-direction * random(0.5, 1), random(0.3, 0.8), random(-1, -0.3)],
+        [random(-0.7, 0.7), random(-1, -0.4), random(-0.7, 0.7)],
+      ];
+      points.forEach((point, index) => {
+        point.forEach((value, axis) => {
+          element.style.setProperty(
+            `--brand-drift-${["x", "y", "r"][axis]}-${index + 1}`,
+            value.toFixed(3),
+          );
+        });
+      });
+    }
+    function nextDrift(event: AnimationEvent) {
+      if (event.animationName !== "brand-drift" || !(event.target instanceof HTMLElement)) return;
+      if (marks.has(event.target)) wander(event.target);
+    }
     function update() {
       frame = 0;
       if (preference.matches || document.hidden) return;
@@ -83,7 +112,10 @@ export function MotionExperience() {
       }
       scope!.querySelectorAll<HTMLElement>(".brand-mark").forEach((element) => {
         if (marks.has(element)) return;
-        element.style.setProperty("--brand-phase", `${-(phase++ % 8)}s`);
+        const duration = random(5, 7.5);
+        element.style.setProperty("--brand-duration", `${duration.toFixed(2)}s`);
+        element.style.setProperty("--brand-phase", `${-random(0, duration).toFixed(2)}s`);
+        wander(element);
         marks.add(element);
         observer.observe(element);
       });
@@ -108,6 +140,7 @@ export function MotionExperience() {
     collect();
     sync();
     mutations.observe(scope, { childList: true, subtree: true });
+    scope.addEventListener("animationiteration", nextDrift as EventListener);
     preference.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
     window.addEventListener("scroll", schedule, { passive: true });
@@ -115,6 +148,7 @@ export function MotionExperience() {
     return () => {
       observer.disconnect();
       mutations.disconnect();
+      scope.removeEventListener("animationiteration", nextDrift as EventListener);
       cancelAnimationFrame(frame);
       preference.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
@@ -122,7 +156,9 @@ export function MotionExperience() {
       window.removeEventListener("resize", schedule);
       for (const element of marks) {
         element.style.removeProperty("--brand-scroll-y");
-        element.style.removeProperty("--brand-phase");
+        driftProperties.forEach((property) => {
+          element.style.removeProperty(property);
+        });
         delete element.dataset.brandVisible;
       }
       delete root.dataset.brandMotion;

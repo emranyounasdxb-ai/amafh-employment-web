@@ -176,6 +176,7 @@
   margin-bottom: var(--space-32);
 }
 .brand-mark {
+  --brand-float-width: 2px;
   --brand-float-height: 2px;
   --brand-float-tilt: 2deg;
   --brand-hover-travel: 2px;
@@ -194,7 +195,7 @@
   position: absolute;
   inset: 0;
   background: var(--brand-mark-image) center / contain no-repeat;
-  animation: brand-float 8s var(--ease-out) var(--brand-phase, 0s) infinite;
+  animation: brand-drift var(--brand-duration, 6s) var(--ease-out) var(--brand-phase, 0s) infinite;
   animation-play-state: paused;
 }
 [data-brand-motion="ready"] .brand-mark[data-brand-visible="true"]::before {
@@ -220,14 +221,34 @@ summary:focus-visible > .brand-mark {
   --brand-hover-y: -2px;
   --brand-hover-angle: 4deg;
 }
-@keyframes brand-float {
+@keyframes brand-drift {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) rotate(calc(-1 * var(--brand-float-tilt)));
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(
+        calc(var(--brand-float-width) * var(--brand-drift-x-1, 0.8)),
+        calc(var(--brand-float-height) * var(--brand-drift-y-1, -1)),
+        0
+      )
+      rotate(calc(var(--brand-float-tilt) * var(--brand-drift-r-1, 1)));
   }
   50% {
-    transform: translate3d(0, calc(-1 * var(--brand-float-height)), 0)
-      rotate(var(--brand-float-tilt));
+    transform: translate3d(
+        calc(var(--brand-float-width) * var(--brand-drift-x-2, -1)),
+        calc(var(--brand-float-height) * var(--brand-drift-y-2, 0.6)),
+        0
+      )
+      rotate(calc(var(--brand-float-tilt) * var(--brand-drift-r-2, -1)));
+  }
+  75% {
+    transform: translate3d(
+        calc(var(--brand-float-width) * var(--brand-drift-x-3, 0.4)),
+        calc(var(--brand-float-height) * var(--brand-drift-y-3, -0.8)),
+        0
+      )
+      rotate(calc(var(--brand-float-tilt) * var(--brand-drift-r-3, 0.5)));
   }
 }
 .hero-copy h1 {
@@ -1172,7 +1193,8 @@ summary:focus-visible > .brand-mark {
   font-weight: 600;
 }
 .image-brand-mark {
-  --brand-float-height: 8px;
+  --brand-float-width: 8px;
+  --brand-float-height: 12px;
   --brand-float-tilt: 3deg;
   --brand-hover-travel: 4px;
   position: absolute;
@@ -1504,7 +1526,8 @@ details[open] > summary .disclosure-mark {
   border-radius: inherit;
 }
 .page-art-mark {
-  --brand-float-height: 8px;
+  --brand-float-width: 8px;
+  --brand-float-height: 12px;
   --brand-float-tilt: 3deg;
   --brand-hover-travel: 4px;
   position: absolute;

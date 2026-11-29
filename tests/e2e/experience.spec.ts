@@ -1,5 +1,33 @@
 import { expect, test } from "@playwright/test";
 
+test("brand marks drift automatically without hover and respect reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.mouse.move(0, 0);
+  await page.goto("/services/pro-services");
+  const mark = page.locator(".page-art-mark");
+  await expect(mark).toHaveAttribute("data-brand-visible", "true");
+  const position = () =>
+    mark.evaluate((element) => {
+      const matrix = new DOMMatrixReadOnly(getComputedStyle(element, "::before").transform);
+      return { x: matrix.m41, y: matrix.m42 };
+    });
+  const initial = await position();
+  await expect
+    .poll(
+      async () => {
+        const current = await position();
+        return Math.hypot(current.x - initial.x, current.y - initial.y);
+      },
+      { timeout: 8000, intervals: [300, 500, 500] },
+    )
+    .toBeGreaterThan(3);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("html")).toHaveAttribute("data-brand-motion", "reduced");
+  expect(await position()).toEqual({ x: 0, y: 0 });
+});
+
 test("pointer input stays clean while keyboard navigation keeps a visible focus", async ({
   page,
 }) => {

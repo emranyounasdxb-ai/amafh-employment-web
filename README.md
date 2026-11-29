@@ -15,6 +15,10 @@ The local workspace is connected to GitHub. Application development has not star
 the framework, dependencies, and application commands have not been selected yet.
 cPanel deployment is not configured.
 
+Legacy WordPress images are available in `media/originals/`. See
+[the media inventory](media/README.md) for the source metadata and full local
+uploads backup.
+
 ## Development workflow
 
 Develop and verify changes locally, then commit and push them to GitHub.

@@ -35,3 +35,6 @@ Thumbs.db
 Desktop.ini
 *.swp
 *.swo
+
+# Local hosting backups and private migration working files
+/backups/

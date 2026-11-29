@@ -38,3 +38,10 @@ Desktop.ini
 
 # Local hosting backups and private migration working files
 /backups/
+
+# Local runtime, private documents, and generated verification output
+/.tools/
+/private/
+/test-results/
+/playwright-report/
+/artifacts/

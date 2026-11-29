@@ -1,0 +1,10 @@
+{
+  "project": "AMAFH Employment",
+  "evidence": ["AGENTS.md:16", "docs/portal-requirements.md:1", "public/brand/logo-light.png", "public/brand/logo-dark.png", "public/brand/mark.png"],
+  "preserved": ["Supplied logo artwork", "English launch", "AMAFH staff publish jobs", "Email and SSL hosting boundaries"],
+  "introduced": ["Manrope typography", "Magenta action colour with accessible deeper shade", "Search catalogue layout", "Responsive recruitment workspaces"],
+  "absent": ["Real published job data", "Testimonials", "Customer metrics", "Partner logo permissions"],
+  "theme": "Overprint adapted to supplied brand and mandatory landing-page-design typography",
+  "draw": "8c0521",
+  "overrides": {"shape": "Index catalogue because visitors search live vacancies", "hero": "Banner with search as the working signature", "font": "Manrope required by user preference", "tagline": "User preference requires tagline section despite draw exclusion"}
+}

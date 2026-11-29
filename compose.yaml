@@ -1,0 +1,33 @@
+name: amafh-portal
+services:
+  database:
+    image: mariadb:10.11.20
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: amafh_portal
+      MARIADB_USER: amafh
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Run npm run setup:local first}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run npm run setup:local first}
+    ports:
+      - "127.0.0.1:57332:3306"
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  mailpit:
+    image: axllent/mailpit@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:58025:8025"
+      - "127.0.0.1:51025:1025"
+    volumes:
+      - mailpit:/data
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: 500
+volumes:
+  database:
+  mailpit:

@@ -1,0 +1,40 @@
+# Website content review
+
+The owner’s full guide is saved in `human-content-writing-instructions.md`.
+`AGENTS.md` requires reading it before writing or changing any project copy.
+The owner also explicitly requested short English sentences and no em dashes.
+
+## Scope of this rewrite
+
+Home, job search, vacancy page instructions, About, Contact, employer information,
+the five service pages, four industry pages, FAQs, Privacy Policy, Cookies Policy,
+terms, cookie preferences, account screens and brand kit copy were reviewed.
+Candidate, employer and recruitment workspaces were reviewed for clear labels,
+useful empty states and direct instructions. Page titles and descriptions were
+edited with each page’s actual purpose in mind.
+
+Service and industry pages now have their own heading, practical information and
+next action. They no longer share the same section heading and closing paragraph.
+Unnecessary motivational phrases were removed from the dashboards and empty states.
+Existing clear functional labels were kept where rewriting would add no value.
+
+## Policy drafts
+
+Each of the 32 reference headings has a separate website page draft. Each has its
+own text. These pages explain the information AMAFH needs to confirm before
+publication. They are editorial drafts, not adopted corporate policies.
+
+Certification and evidence entries remain explicit about the missing source
+records. No ISO, CDP, FTSE4Good, Cyber Essentials or SSiP status is claimed.
+Only drafts were updated in the database. Nothing was published by this rewrite.
+
+## Facts that still need owner review before launch
+
+The address, phone number, email and service names came from the supplied former
+website. AMAFH should confirm these details and the scope of each service.
+Retention periods, production service providers and adopted corporate procedures
+have not been supplied. They must not be invented in the policy pages.
+
+There are no real published vacancy descriptions to rewrite yet. Job content will
+come from the AMAFH team and must follow the same writing guide. The site makes no
+placement promise, invented client claim or guaranteed search ranking claim.

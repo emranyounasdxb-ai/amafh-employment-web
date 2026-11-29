@@ -1,0 +1,44 @@
+[
+ {
+  "shape": "Index catalogue",
+  "theme": "overprint",
+  "axes": "light/geometric-sans/chromatic-magenta",
+  "hero": "Banner with supplied workplace photograph and working vacancy search",
+  "nav": "Floating bar",
+  "footer": "Colophon with policy navigation",
+  "imagery": "Owner supplied workplace photograph and logo artwork",
+  "photos": [],
+  "entry": "Home search",
+  "fingerprint": "amafh-search-banner-8c0521",
+  "sections": [
+   "Job search",
+   "Published vacancy catalogue",
+   "Candidate process",
+   "Profile action",
+   "Employer request",
+   "FAQs",
+   "Closing action",
+   "Footer"
+  ],
+  "signature": "Working UAE job search in supplied AMAFH branding",
+  "waived": [
+   "2b",
+   "7b",
+   "59",
+   "77"
+  ],
+  "prompt": "English AMAFH recruitment portal. Supplied logos. Only staff post jobs. Mobile friendly. Distinct plain English copy. No invented proof.",
+  "sweep": {
+   "floor": 0,
+   "openReflex": 0,
+   "review": "in-thread",
+   "resolved": [
+    "Mobile search order",
+    "Shorter process copy",
+    "Clean preview chrome"
+   ]
+  },
+  "date": "2026-11-29",
+  "mode": "build"
+ }
+]

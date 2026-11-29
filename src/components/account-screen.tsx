@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { EditorialImage as Image } from "@/components/editorial-image";
 import { scene } from "@/lib/imagery";
 import { AuthForm } from "./auth-form";
 export function AccountScreen({

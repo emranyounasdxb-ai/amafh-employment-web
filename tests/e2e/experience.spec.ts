@@ -45,6 +45,49 @@ test("pointer input stays clean while keyboard navigation keeps a visible focus"
   expect(Number.parseFloat(keyboardOutline)).toBeGreaterThan(0);
 });
 
+test("photo badges and standalone brand marks all share automatic motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect(page.locator('main img[src*="/brand/mark"]')).toHaveCount(0);
+  for (const selector of [
+    ".story-stamp .brand-mark",
+    ".service-visual-mark.brand-mark",
+    ".preview-top .brand-mark",
+  ]) {
+    const mark = page.locator(selector);
+    await mark.scrollIntoViewIfNeeded();
+    await expect(mark).toHaveAttribute("data-brand-visible", "true");
+    expect(
+      await mark.evaluate((element) => getComputedStyle(element, "::before").animationPlayState),
+    ).toBe("running");
+  }
+  for (const [route, selector] of [
+    ["/jobs", ".empty-brand-mark"],
+    ["/brand-kit", ".kit-brand-mark"],
+  ]) {
+    await page.goto(route);
+    const mark = page.locator(selector);
+    await mark.scrollIntoViewIfNeeded();
+    await expect(mark).toHaveAttribute("data-brand-visible", "true");
+  }
+});
+
+test("tall photo cards receive the full source image", async ({ page }) => {
+  for (const width of [862, 375]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const photo = page.locator(".service-visual > img");
+    await photo.scrollIntoViewIfNeeded();
+    const image = await photo.evaluate(async (element) => {
+      const image = element as HTMLImageElement;
+      await image.decode();
+      return { source: new URL(image.currentSrc).pathname, width: image.naturalWidth };
+    });
+    expect(image.source).toBe("/images/generated/team-v2.webp");
+    expect(image.width).toBeGreaterThanOrEqual(1536);
+  }
+});
+
 test("long pages have spaced sections, working navigation and paired type", async ({ page }) => {
   for (const route of ["/terms", "/privacy", "/cookies-policy"]) {
     await page.goto(route);

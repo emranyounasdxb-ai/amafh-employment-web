@@ -9,9 +9,9 @@ import {
   ShieldCheck,
   Truck,
 } from "@phosphor-icons/react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
+import { EditorialImage as Image } from "@/components/editorial-image";
 import { scene } from "@/lib/imagery";
 
 const sectors = [

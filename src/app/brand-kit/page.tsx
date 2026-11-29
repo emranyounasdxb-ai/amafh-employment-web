@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
 export const metadata = { title: "AMAFH brand kit", robots: { index: false, follow: false } };
 export default function BrandKit() {
   return (
@@ -83,7 +83,7 @@ export default function BrandKit() {
       <section className="brand-icons">
         <h2>Favicon and app icons</h2>
         <div>
-          <Image src="/brand/mark-web.png" width={128} height={128} alt="AMAFH A mark" />
+          <BrandMark className="kit-brand-mark" label="AMAFH A mark" />
           <nav aria-label="Brand icon downloads">
             {[32, 48, 180, 192].map((s) => (
               <a key={s} href={`/brand/icon-${s}.png`} download>

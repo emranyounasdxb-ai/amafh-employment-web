@@ -79,7 +79,7 @@ export function MotionExperience() {
       if (preference.matches || document.hidden) return;
       const positions = [...visible].map((element) => {
         const rect = element.parentElement!.getBoundingClientRect();
-        const large = element.matches(".page-art-mark, .image-brand-mark");
+        const large = element.offsetWidth >= 64;
         const limit = large ? 12 : 2;
         const offset = (rect.top + rect.height / 2 - innerHeight / 2) * (large ? -0.035 : -0.008);
         return { element, offset: Math.max(-limit, Math.min(limit, offset)) };

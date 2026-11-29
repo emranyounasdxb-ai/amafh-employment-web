@@ -1,9 +1,10 @@
 "use client";
 
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "@phosphor-icons/react";
-import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { BrandMark } from "@/components/brand-mark";
+import { EditorialImage as Image } from "@/components/editorial-image";
 import { scene } from "@/lib/imagery";
 
 const slides = [
@@ -90,7 +91,7 @@ export function HeroSlider({ children }: { children: ReactNode }) {
       >
         <div className="hero-copy" key={`copy-${active}`} aria-live={running ? "off" : "polite"}>
           <p className="hero-context">
-            <span className="brand-mark hero-context-mark" aria-hidden="true" />
+            <BrandMark className="hero-context-mark" />
             People. Work. Possibility.
           </p>
           <h1>

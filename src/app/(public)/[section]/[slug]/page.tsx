@@ -2,6 +2,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BrandMark } from "@/components/brand-mark";
 import { PageHero } from "@/components/page-hero";
 import { PageQuestions, PageSections } from "@/components/page-sections";
 import { industries, services } from "@/lib/content";
@@ -53,7 +54,7 @@ export default async function Detail({
             <ul className="service-points">
               {item.details.map((d) => (
                 <li key={d}>
-                  <span className="brand-mark brand-list-mark" aria-hidden="true" />
+                  <BrandMark className="brand-list-mark" />
                   {d}
                 </li>
               ))}

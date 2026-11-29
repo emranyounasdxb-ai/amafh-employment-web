@@ -1,9 +1,9 @@
 import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { EditorialImage as Image } from "@/components/editorial-image";
 import { ReadingLayout } from "@/components/reading-layout";
 import { db } from "@/db";
 import { policyPage } from "@/db/schema";

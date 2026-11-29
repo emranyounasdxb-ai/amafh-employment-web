@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import Image from "next/image";
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
+import { EditorialImage as Image } from "@/components/editorial-image";
 import { scene } from "@/lib/imagery";
 import type { ContentSection } from "@/lib/page-depth";
 
@@ -27,7 +28,7 @@ export function PageSections({ sections }: { sections: ContentSection[] }) {
                 <ul>
                   {section.points.map((point) => (
                     <li key={point}>
-                      <span className="brand-mark brand-list-mark" aria-hidden="true" />
+                      <BrandMark className="brand-list-mark" />
                       {point}
                     </li>
                   ))}
@@ -67,7 +68,7 @@ export function PageQuestions({
           <details key={question}>
             <summary>
               {question}
-              <span className="brand-mark disclosure-mark" aria-hidden="true" />
+              <BrandMark className="disclosure-mark" />
             </summary>
             <p>{answer}</p>
           </details>

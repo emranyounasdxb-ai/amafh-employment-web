@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import Image from "next/image";
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
+import { EditorialImage as Image } from "@/components/editorial-image";
 import { scene } from "@/lib/imagery";
 
 export function PageHero({
@@ -75,7 +76,7 @@ export function PageHero({
             sizes="(max-width: 760px) 100vw, 40vw"
             priority
           />
-          <span className="brand-mark page-art-mark" aria-hidden="true" />
+          <BrandMark className="page-art-mark" />
           <span className="page-art-note">People make the difference.</span>
         </div>
       )}

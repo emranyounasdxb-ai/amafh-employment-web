@@ -208,9 +208,42 @@
   width: 16px;
   height: 16px;
 }
+.story-brand-mark {
+  width: 52px;
+  height: 52px;
+}
+.profile-brand-mark {
+  width: 36px;
+  height: 36px;
+}
+.kit-brand-mark {
+  width: 128px;
+  height: 128px;
+}
+:is(.story-brand-mark, .profile-brand-mark, .empty-brand-mark) {
+  --brand-float-width: 4px;
+  --brand-float-height: 4px;
+}
+:is(.service-visual-mark, .kit-brand-mark) {
+  --brand-float-width: 8px;
+  --brand-float-height: 12px;
+  --brand-float-tilt: 3deg;
+  --brand-hover-travel: 4px;
+}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .brand-mark:hover,
-  :is(.page-hero-art, .employer-feature-image, .hero-context, .ribbon-set > span, summary, li):hover
+  :is(
+      .page-hero-art,
+      .employer-feature-image,
+      .hero-context,
+      .ribbon-set > span,
+      .service-visual-mark,
+      .story-stamp,
+      .preview-top,
+      .empty,
+      summary,
+      li
+    ):hover
     > .brand-mark {
     --brand-hover-y: calc(-1 * var(--brand-hover-travel));
     --brand-hover-angle: 6deg;
@@ -805,18 +838,13 @@ summary:focus-visible > .brand-mark {
   position: absolute;
   top: var(--space-lg);
   right: var(--space-lg);
-  padding: var(--space-md);
-  background: var(--color-white);
   width: 112px;
   height: 112px;
-  border-radius: var(--radius-pill);
-  display: grid;
-  place-items: center;
-  transform: rotate(8deg);
 }
-.service-visual-mark img {
-  width: 72px;
-  height: 72px;
+.service-visual-mark::before {
+  background-color: var(--color-white);
+  background-size: 72px 72px;
+  border-radius: var(--radius-pill);
 }
 .service-showcase-copy > p:not(.section-label) {
   color: var(--color-muted);
@@ -1783,6 +1811,8 @@ details[open] > summary .disclosure-mark {
   object-fit: cover;
 }
 .empty-brand-mark {
+  width: 48px;
+  height: 48px;
   margin-bottom: var(--space-lg);
 }
 .service-row-photo {
@@ -2669,8 +2699,9 @@ details[open] > summary .disclosure-mark {
   .story-stamp {
     padding: var(--space-sm);
   }
-  .story-stamp img {
+  .story-brand-mark {
     width: 40px;
+    height: 40px;
   }
   .footer .footer-invitation h2 {
     font-size: var(--text-4xl);

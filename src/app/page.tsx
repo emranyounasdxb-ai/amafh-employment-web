@@ -7,8 +7,9 @@ import {
   MagnifyingGlass,
   UserCircle,
 } from "@phosphor-icons/react/dist/ssr";
-import Image from "next/image";
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
+import { EditorialImage as Image } from "@/components/editorial-image";
 import { HeroSlider } from "@/components/hero-slider";
 import { IndustryRail } from "@/components/industry-rail";
 import { JobList } from "@/components/job-list";
@@ -35,7 +36,7 @@ export default async function Home() {
               {["Dubai", "Abu Dhabi", "Sharjah", "Across the UAE"].map((place) => (
                 <span key={place}>
                   {place}
-                  <span className="brand-mark ribbon-mark" aria-hidden="true" />
+                  <BrandMark className="ribbon-mark" />
                 </span>
               ))}
             </span>
@@ -62,7 +63,7 @@ export default async function Home() {
             />
           </div>
           <div className="story-stamp" aria-hidden="true">
-            <img src="/brand/mark.svg" alt="" width="52" height="52" />
+            <BrandMark className="story-brand-mark" />
             <span>
               People first.
               <br />
@@ -128,7 +129,7 @@ export default async function Home() {
                 <div className="graphic-ring" />
                 <div className="graphic-ring ring-two" />
                 <Briefcase size={52} weight="light" />
-                <span className="brand-mark graphic-mark" aria-hidden="true" />
+                <BrandMark className="graphic-mark" />
               </div>
               <div>
                 <h3>Your next opportunity starts with a profile.</h3>
@@ -169,9 +170,7 @@ export default async function Home() {
             Good people.
             <br />A stronger business.
           </span>
-          <div className="service-visual-mark" aria-hidden="true">
-            <img src="/brand/mark.svg" alt="" width="110" height="110" />
-          </div>
+          <BrandMark className="service-visual-mark" />
         </div>
         <div className="service-showcase-copy" data-reveal="up">
           <p className="section-label">For the work ahead</p>
@@ -220,7 +219,7 @@ export default async function Home() {
             />
             <div className="profile-preview">
               <div className="preview-top">
-                <img src="/brand/mark.svg" width="36" height="36" alt="" />
+                <BrandMark className="profile-brand-mark" />
                 <span>Your candidate space</span>
                 <span className="preview-check">
                   <Check size={18} aria-hidden="true" />
@@ -336,7 +335,7 @@ export default async function Home() {
             fill
             sizes="(max-width: 760px) 100vw, 50vw"
           />
-          <span className="brand-mark image-brand-mark" aria-hidden="true" />
+          <BrandMark className="image-brand-mark" />
           <span className="employer-image-caption">
             A new hire.
             <br />A new possibility.
@@ -370,7 +369,7 @@ export default async function Home() {
               <summary>
                 <span className="faq-number">0{index + 1}</span>
                 {question}
-                <span className="brand-mark disclosure-mark" aria-hidden="true" />
+                <BrandMark className="disclosure-mark" />
               </summary>
               <p>{answer}</p>
             </details>

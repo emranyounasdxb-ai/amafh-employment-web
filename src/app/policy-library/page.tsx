@@ -1,5 +1,6 @@
 import { eq } from "drizzle-orm";
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
 import { PageHero } from "@/components/page-hero";
 import { PageSections } from "@/components/page-sections";
 import { db } from "@/db";
@@ -37,7 +38,7 @@ export default async function PolicyLibrary() {
           <details key={category}>
             <summary>
               <h2>{category}</h2>
-              <span aria-hidden="true" className="brand-mark disclosure-mark" />
+              <BrandMark className="disclosure-mark" />
             </summary>
             <div className="policy-grid">
               {pages

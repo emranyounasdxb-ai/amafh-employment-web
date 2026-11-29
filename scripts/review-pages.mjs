@@ -63,6 +63,17 @@ try {
     const brokenImages = await loadImages(page);
     const result = await page.evaluate(() => {
       const main = document.querySelector("main");
+      const staticMarks = [...main.querySelectorAll('img[src*="/brand/mark"]')].map((image) =>
+        image.getAttribute("src"),
+      );
+      const recompressedPhotos = [...main.querySelectorAll("img")]
+        .map((image) => new URL(image.currentSrc || image.src, location.origin))
+        .filter(
+          (url) =>
+            url.pathname === "/_next/image" &&
+            url.searchParams.get("url")?.startsWith("/images/generated/"),
+        )
+        .map((url) => url.href);
       // biome-ignore lint/performance/useDomNodeTextContent: Review visible copy, excluding scripts and closed disclosures.
       const text = main?.innerText || "";
       const editorialImages = [...main.querySelectorAll("img")]
@@ -97,6 +108,8 @@ try {
         )
         .map((element) => element.textContent.trim());
       return {
+        staticMarks,
+        recompressedPhotos,
         missingListCues,
         plainTextLinks,
         editorialImages,
@@ -121,6 +134,8 @@ try {
       result.filler.length ||
       result.repeatedImages.length ||
       result.legacyImages.length ||
+      result.staticMarks.length ||
+      result.recompressedPhotos.length ||
       result.missingListCues.length ||
       result.plainTextLinks.length ||
       brokenImages.length ||

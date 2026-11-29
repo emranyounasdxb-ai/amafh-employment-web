@@ -1,5 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
+import { EditorialImage as Image } from "@/components/editorial-image";
 import { currentUser } from "@/lib/access";
 import { scene } from "@/lib/imagery";
 import { SignOut } from "./auth-form";
@@ -53,7 +54,7 @@ export function Empty({
 }) {
   return (
     <div className="empty">
-      <img className="empty-brand-mark" src="/brand/mark.svg" width="48" height="48" alt="" />
+      <BrandMark className="empty-brand-mark" />
       <h3>{title}</h3>
       <p>{children}</p>
       {href && (

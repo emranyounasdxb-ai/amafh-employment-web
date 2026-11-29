@@ -4,6 +4,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "@ph
 import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { scene } from "@/lib/imagery";
 
 const slides = [
   {
@@ -14,8 +15,8 @@ const slides = [
     link: "/register",
     action: "Create your profile",
     tab: "Find your next role",
-    image: "/images/generated/recruitment.webp",
-    alt: "Illustrative recruitment conversation in a Dubai workplace",
+    image: scene("recruitment").src,
+    alt: scene("recruitment").alt,
     note: "A place for your experience.",
   },
   {
@@ -26,8 +27,8 @@ const slides = [
     link: "/employers",
     action: "Build your team",
     tab: "Find your next hire",
-    image: "/images/working-together.jpg",
-    alt: "Colleagues focused on their work together",
+    image: scene("employer").src,
+    alt: scene("employer").alt,
     note: "Make room for the right people.",
   },
   {
@@ -38,8 +39,8 @@ const slides = [
     link: "/services",
     action: "Explore our services",
     tab: "Support your business",
-    image: "/images/workplace.jpg",
-    alt: "A team discussing work around an office table",
+    image: scene("hr").src,
+    alt: scene("hr").alt,
     note: "People behind your next project.",
   },
 ];

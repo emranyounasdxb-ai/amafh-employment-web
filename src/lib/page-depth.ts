@@ -12,7 +12,7 @@ export const overviewDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "A better conversation starts with the details.",
-        image: "team",
+        image: "office",
         paragraphs: [
           "A candidate wants to know what the job involves. An employer wants to understand what a person can bring to the work. Recruitment becomes more useful when both sides have clear information to work with.",
           "AMAFH Employment Services L.L.C is based in Dubai. This website brings job applications and company hiring enquiries into one place. Our public pages explain the services you can discuss. The portal gives each user a workspace for the part of recruitment they are involved in.",
@@ -59,7 +59,7 @@ export const overviewDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "Give your next hire a proper brief.",
-        image: "employer",
+        image: "hr",
         paragraphs: [
           "The most useful hiring request explains the work a person will actually do. Set out the duties, the location and the experience needed. Identify which requirements are essential and which are preferences. That distinction helps the team discuss a practical search.",
           "Include the number of people required, the working pattern and the intended start date. Add pay information when it is available. If a project or budget is still being confirmed, say so rather than presenting a provisional detail as final.",
@@ -111,7 +111,7 @@ export const overviewDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "Start with the part your business needs help with.",
-        image: "hr",
+        image: "onboarding",
         paragraphs: [
           "Recruitment is one part of running a team. A new project may need staffing support. A growing business may need help organising HR records or payroll information. Another task may involve document coordination.",
           "Use the service pages to explore the work you can discuss with AMAFH. Each page explains what information makes a useful first enquiry. You do not need to have every detail finalised, but it helps to be clear about the task and what is still being decided.",
@@ -145,7 +145,7 @@ export const overviewDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "The workplace matters as much as the job title.",
-        image: "staffing",
+        image: "warehouse",
         paragraphs: [
           "A role makes more sense when the working environment is clear. Tell the recruitment team about the site, the shift pattern and the work a person will be responsible for. Include the experience and role specific requirements that matter to your operation.",
           "The industry pages cover construction, security, cleaning and facilities, and transport and logistics enquiries. Use them to prepare a more useful brief. The AMAFH team will discuss the requirement, availability and service scope with your business.",
@@ -153,7 +153,7 @@ export const overviewDepth: Record<string, PageDepth> = {
       },
       {
         title: "Make the requirements specific to the role.",
-        image: "safety",
+        image: "documents",
         paragraphs: [
           "One operating site can need several kinds of people. A supervisory position may need different experience from a support role. List each position separately and explain how the team will work together.",
           "Identify any required licences, training or approvals. These need to be checked for the actual work. The presence of an industry page does not confirm a particular certification, approval or staffing outcome.",
@@ -179,7 +179,7 @@ export const overviewDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "Help us find the right starting point.",
-        image: "contact",
+        image: "office",
         paragraphs: [
           "For an account question, use the email address linked to your portal account. Explain what you were trying to do and what happened. If the enquiry concerns a vacancy or an application, include its title so the team can understand the context.",
           "For a hiring enquiry, name the business and the work location. A short description of the role, required skills and intended dates gives the team a useful place to start. Keep private employee records out of the first message.",
@@ -240,7 +240,7 @@ export const overviewDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "Practical steps you can take.",
-        image: "privacy",
+        image: "technology",
         paragraphs: [
           "Use an email account you can access and choose a unique password. Keep your profile accurate. Upload a CV that is relevant to your job search rather than unrelated personal records. Sign out when using a shared device.",
           "Your profile is used by the recruitment team, and an application keeps the details you sent with it. If you need help correcting information that is already part of an application, contact AMAFH and identify the record. Do not send your password with the request.",
@@ -261,7 +261,7 @@ export const overviewDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "Check the vacancy before making a decision.",
-        image: "documents",
+        image: "employer",
         paragraphs: [
           "Vacancies describe the role offered for application. Read the listed requirements and check any point that matters to you during recruitment. Pay, responsibilities, working arrangements and employment terms need to be confirmed with the relevant parties before you make a decision.",
           "A vacancy may close when the requirement ends. Once closed, it stops accepting new applications. An existing application remains a record of your interest and does not create a promise of selection or employment.",
@@ -285,7 +285,7 @@ export const detailDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "The right search starts with a clear brief.",
-        image: "recruitment",
+        image: "hr",
         paragraphs: [
           "A job title rarely tells the whole story. Two businesses can advertise the same title and need very different people. Explain the work, the team and the decisions the person will make. Tell us which skills are essential and which can be learned on the job.",
           "Include the work location, working pattern, reporting line and expected start date. A clear salary range and an honest description of the role help candidates decide whether to apply. If a requirement changes, tell the team before the next stage.",
@@ -337,7 +337,7 @@ export const detailDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "Plan for the work, not just the headcount.",
-        image: "construction",
+        image: "warehouse",
         paragraphs: [
           "A request for ten people is a starting point. It does not explain what those people need to do. Break the requirement down by role, skill and shift. Include any experience, training or site approvals that are relevant to the work.",
           "Tell us whether the requirement relates to a new project, an existing operation or a change in workload. Share the planned start date and expected duration. If the schedule is provisional, say so. Those details help the team discuss a realistic staffing arrangement.",
@@ -389,7 +389,7 @@ export const detailDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "Start with the work that needs attention.",
-        image: "hr",
+        image: "team",
         paragraphs: [
           "Some businesses need help organising employee records. Others need a clearer onboarding process or support with recurring administration. Describe the tasks your team handles now, the work that is waiting and the people who need to be involved.",
           "Bring the forms, checklists or records you already use. Explain where information is collected, who checks it and who can approve a change. This gives the discussion a practical starting point and helps avoid overlapping responsibilities.",
@@ -441,7 +441,7 @@ export const detailDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "Accurate inputs come before a payroll report.",
-        image: "payroll",
+        image: "hr",
         paragraphs: [
           "Payroll administration depends on information from several people. Attendance, approved changes and employee details need to reach the right person at the right time. Explain how your business collects that information and where the process needs support.",
           "A useful brief identifies the payroll cycle, the records involved and the review dates. State which figures are already approved and which are still being checked. Clear input responsibilities help the people reviewing payroll understand what they are looking at.",
@@ -493,7 +493,7 @@ export const detailDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "Name the task before gathering the documents.",
-        image: "pro",
+        image: "office",
         paragraphs: [
           "A document request becomes easier to discuss when the purpose is clear. Tell the team which business or employee administration task you need help with. Include the current stage, any known deadline and the documents already available.",
           "Different tasks can need different supporting information. Do not collect or send extra personal records on the assumption that they may be useful. First confirm what is needed, the accepted format and the next step with the AMAFH team.",
@@ -545,7 +545,7 @@ export const detailDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "Build the brief around the site.",
-        image: "construction",
+        image: "documents",
         paragraphs: [
           "Construction roles need a clear description of the environment and the work. Explain the project stage, the site location and the duties for each position. A site supervisor, an equipment operator and a project administrator bring different experience to a team.",
           "Include the intended start date, shift pattern and expected duration. If the programme is likely to change, explain that too. AMAFH needs the working details to discuss the requirement and prepare a vacancy that candidates can understand.",
@@ -567,7 +567,7 @@ export const detailDepth: Record<string, PageDepth> = {
       },
       {
         title: "Keep the workforce plan current.",
-        image: "staffing",
+        image: "employer",
         paragraphs: [
           "A project may need a different mix of people as work progresses. Send a clear update when the scope, location or headcount changes. Separate a new requirement from an extension to an existing one so the team can discuss the right next step.",
           "Register your company to send a request through the portal after approval. AMAFH will review the brief with your business. Availability and terms must be confirmed for the requirement; no placement or start date is guaranteed by sending a request.",
@@ -597,7 +597,7 @@ export const detailDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "Different settings need different people.",
-        image: "security",
+        image: "office",
         paragraphs: [
           "A reception area, an operating site and a residential property can have different security duties. Describe the work setting, the people using it and what the position is expected to cover. Explain any visitor, access or reporting tasks in clear terms.",
           "Share the location, shift pattern, supervision arrangements and the number of positions. If the role includes particular communication or record keeping duties, put those in the brief. This helps the team discuss relevant experience rather than relying on a broad title.",
@@ -611,7 +611,7 @@ export const detailDepth: Record<string, PageDepth> = {
       },
       {
         title: "Be precise about required checks.",
-        image: "safety",
+        image: "documents",
         paragraphs: [
           "Your business should identify the qualifications, training and approvals required for the specific position and location. These requirements need to be discussed before recruitment proceeds. A website enquiry is not evidence that a worker or service holds a particular approval.",
           "Explain how a person will be inducted and who will supervise the work. Include the route for reporting incidents or uncertainty. Clear duties and reporting lines help the recruitment discussion stay focused on the actual operating requirement.",
@@ -649,7 +649,7 @@ export const detailDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "Start with the place people will work.",
-        image: "facilities",
+        image: "office",
         paragraphs: [
           "An office, a shared residential building and a larger operating site have different routines. Describe the premises, the areas covered and the work that needs to happen each day. Include any public facing or occupied areas that affect the schedule.",
           "State the number of people needed, the shift hours and the supervision arrangements. Tell the team about relevant equipment, products or training. A clear description helps candidates understand the setting and helps your business explain the standard it expects.",
@@ -671,7 +671,7 @@ export const detailDepth: Record<string, PageDepth> = {
       },
       {
         title: "Plan for the pattern of your business.",
-        image: "staffing",
+        image: "hr",
         paragraphs: [
           "Some premises need support before opening. Others need coverage while an operation continues. Explain the quieter and busier periods, access restrictions and any expected changes in workload. These details matter as much as the total headcount.",
           "Share your requirement through an approved employer account. AMAFH will discuss the proposed scope and next steps. Responsibilities, staffing availability and service terms must be confirmed for the arrangement you actually need.",
@@ -701,7 +701,7 @@ export const detailDepth: Record<string, PageDepth> = {
     sections: [
       {
         title: "Tell us what keeps your operation moving.",
-        image: "logistics",
+        image: "warehouse",
         paragraphs: [
           "Transport and logistics cover several kinds of work. A warehouse role, a coordination position and a driving requirement need different experience. Explain what the person will handle, the systems they will use and how the role connects to the rest of the operation.",
           "Share the location, working hours and expected start date. Include relevant licence, equipment or training requirements. Where the work changes across shifts, describe the difference so the team can discuss the right brief.",
@@ -715,7 +715,7 @@ export const detailDepth: Record<string, PageDepth> = {
       },
       {
         title: "Put the operating details in the brief.",
-        image: "warehouse",
+        image: "documents",
         paragraphs: [
           "Explain receiving, dispatch, stock handling or record keeping tasks where they apply. Identify the information a person needs to report and who reviews it. Be clear about physical duties, equipment use and the working environment.",
           "Your business should confirm the training and approvals required for each position. Do not assume that experience in one kind of operation covers another. Share the induction, supervision and safety arrangements relevant to the actual role.",
@@ -723,7 +723,7 @@ export const detailDepth: Record<string, PageDepth> = {
       },
       {
         title: "Prepare for changes in demand.",
-        image: "staffing",
+        image: "employer",
         paragraphs: [
           "If the requirement relates to a busier period or a new contract, explain the expected duration and any uncertainty. State whether the business needs one role or several people across a shift. A practical schedule helps the discussion stay grounded.",
           "AMAFH reviews requests from approved employer accounts and discusses the next steps with the business. Staffing availability, service scope and terms must be confirmed. Submitting the request does not guarantee a particular person, start date or outcome.",

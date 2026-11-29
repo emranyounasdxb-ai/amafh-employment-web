@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { ReadingLayout } from "@/components/reading-layout";
 import { db } from "@/db";
 import { policyPage } from "@/db/schema";
 import { currentUser, isStaff } from "@/lib/access";
@@ -63,7 +64,7 @@ export default async function Policy({ params }: { params: Promise<{ slug: strin
           Draft for AMAFH review. This page is not a published company policy or certification.
         </p>
       )}
-      <div className="prose legal">
+      <ReadingLayout>
         {[...p.body.matchAll(/\S[\s\S]*?(?=\n\s*\n|$)/g)].map((match) =>
           match[0].startsWith("## ") ? (
             <h2 key={match.index}>{match[0].slice(3)}</h2>
@@ -73,7 +74,7 @@ export default async function Policy({ params }: { params: Promise<{ slug: strin
             </p>
           ),
         )}
-      </div>
+      </ReadingLayout>
     </article>
   );
 }

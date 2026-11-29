@@ -18,8 +18,8 @@ export function PageHero({
     (
       {
         about: "team",
-        services: "hr",
-        industries: "staffing",
+        services: "team",
+        industries: "safety",
         employers: "employer",
         contact: "contact",
         faq: "interview",

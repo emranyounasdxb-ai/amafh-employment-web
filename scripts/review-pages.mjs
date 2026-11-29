@@ -65,7 +65,41 @@ try {
       const main = document.querySelector("main");
       // biome-ignore lint/performance/useDomNodeTextContent: Review visible copy, excluding scripts and closed disclosures.
       const text = main?.innerText || "";
+      const editorialImages = [...main.querySelectorAll("img")]
+        .map((image) => {
+          const url = new URL(image.currentSrc || image.src, location.origin);
+          return url.pathname === "/_next/image" ? url.searchParams.get("url") : url.pathname;
+        })
+        .filter((src) => src?.startsWith("/images/"));
+      const repeatedImages = editorialImages.filter((src, i) => editorialImages.indexOf(src) !== i);
+      const missingListCues = [...main.querySelectorAll(".prose li")]
+        .filter((element) => {
+          const before = getComputedStyle(element, "::before").content;
+          return (
+            getComputedStyle(element).listStyleType === "none" &&
+            ["none", "normal", '""'].includes(before)
+          );
+        })
+        .map((element) => element.textContent.trim());
+      const plainTextLinks = [
+        ...main.querySelectorAll(
+          ".prose a, .reading-copy a, form a, .auth-footnote a, .account-guidance a",
+        ),
+      ]
+        .filter(
+          (element) =>
+            !element.classList.contains("button") &&
+            !element.classList.contains("text-link") &&
+            getComputedStyle(element).textDecorationLine === "none" &&
+            getComputedStyle(element).boxShadow === "none",
+        )
+        .map((element) => element.textContent.trim());
       return {
+        missingListCues,
+        plainTextLinks,
+        editorialImages,
+        repeatedImages,
+        legacyImages: editorialImages.filter((src) => !src.startsWith("/images/generated/")),
         title: document.title,
         description: document.querySelector('meta[name="description"]')?.content || "",
         headings: [...main.querySelectorAll("h1")].map((h) => h.textContent.trim()),
@@ -83,10 +117,16 @@ try {
       result.headings.length !== 1 ||
       result.emDashes ||
       result.filler.length ||
+      result.repeatedImages.length ||
+      result.legacyImages.length ||
+      result.missingListCues.length ||
+      result.plainTextLinks.length ||
       brokenImages.length ||
       result.overflow
     )
-      throw new Error(`Page review failed: ${route}`);
+      throw new Error(
+        `Page review failed: ${route} ${JSON.stringify({ brokenImages, repeated: result.repeatedImages, legacy: result.legacyImages })}`,
+      );
     if (
       [
         "/",
@@ -98,6 +138,9 @@ try {
         "/cookies-policy",
         "/register",
         "/brand-kit",
+        "/terms",
+        "/privacy",
+        "/industries/transport-logistics",
       ].includes(route)
     ) {
       await page.screenshot({
@@ -118,6 +161,9 @@ try {
       "/cookies-policy",
       "/register",
       "/brand-kit",
+      "/terms",
+      "/privacy",
+      "/industries/transport-logistics",
     ]) {
       await page.goto(origin + route);
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth))
@@ -142,10 +188,12 @@ try {
     .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
   for (const route of draftLinks) {
     const response = await page.goto(origin + route);
+    const brokenImages = await loadImages(page);
     // biome-ignore lint/performance/useDomNodeTextContent: Review the words a reader can see.
     const text = await page.locator("main").innerText();
     if (
       response.status() !== 200 ||
+      brokenImages.length ||
       /[\u2013\u2014]/.test(text) ||
       !(await page.locator('meta[name="robots"]').getAttribute("content"))?.includes("noindex")
     )

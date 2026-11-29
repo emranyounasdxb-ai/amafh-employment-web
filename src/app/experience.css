@@ -1635,11 +1635,11 @@ details[open] .faq-plus::after {
   position: absolute;
   right: 64px;
   top: -32px;
-  width: 280px;
+  width: 360px;
   height: 280px;
   object-fit: contain;
-  transform: rotate(-8deg);
-  opacity: 0.8;
+  border-radius: var(--radius-input);
+  opacity: 0.9;
 }
 .statement-section .tagline {
   max-width: 75%;

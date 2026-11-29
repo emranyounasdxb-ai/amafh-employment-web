@@ -6,6 +6,37 @@ import { useEffect } from "react";
 export function MotionExperience() {
   const pathname = usePathname();
   useEffect(() => {
+    const root = document.documentElement;
+    function onPointer() {
+      root.dataset.inputMethod = "pointer";
+    }
+    function onKeyboard(event: KeyboardEvent) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (
+        [
+          "Tab",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowLeft",
+          "ArrowRight",
+          "Home",
+          "End",
+          "PageUp",
+          "PageDown",
+          "Escape",
+        ].includes(event.key)
+      ) {
+        root.dataset.inputMethod = "keyboard";
+      }
+    }
+    document.addEventListener("pointerdown", onPointer, true);
+    document.addEventListener("keydown", onKeyboard, true);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer, true);
+      document.removeEventListener("keydown", onKeyboard, true);
+    };
+  }, []);
+  useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const root = document.documentElement;
     root.dataset.route = pathname;

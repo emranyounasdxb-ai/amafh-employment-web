@@ -62,12 +62,12 @@ Policy drafts remain private until an administrator approves publication.
 The SVG logo exports contain the original raster artwork. They are not vector
 tracings.
 
-`docs/imagery-plan.json` records the custom Higgsfield image set and the approved
-rendering settings. Only completed generations are recorded as completed. Images
-are illustrative and are not evidence of actual AMAFH staff, clients or projects.
-At this checkpoint, two Higgsfield images are complete. The other 22 planned
-images are waiting for available Higgsfield credits. Some image placements are
-provisional until that set is generated and reviewed.
+`docs/imagery-plan.json` records all 24 completed custom images and the prompt set.
+The final set uses the built-in image generator with the owner's approved casting.
+WebP assets live in `public/images/generated` and are mapped
+deliberately to each page. Unknown image keys fail explicitly instead of silently
+repeating the recruitment photo. Images are illustrative and are not evidence of
+actual AMAFH staff, premises, clients, projects or certifications.
 
 ## Content
 

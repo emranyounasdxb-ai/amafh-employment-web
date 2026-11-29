@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CookiePreferences } from "@/components/cookie-preferences";
 import { PageHero } from "@/components/page-hero";
 import { PageSections } from "@/components/page-sections";
+import { ReadingLayout } from "@/components/reading-layout";
 export const metadata = {
   title: "Cookies Policy",
   description: "How AMAFH Employment uses essential cookies for portal accounts and security.",
@@ -15,7 +16,7 @@ export default function Cookies() {
         description="How cookies support your AMAFH account, why they are used and the choices available in your browser."
         section="cookies-policy"
       />
-      <div className="prose legal">
+      <ReadingLayout>
         <h2>What cookies do</h2>
         <p>
           A cookie is a small piece of information a website stores in your browser. AMAFH uses
@@ -48,7 +49,7 @@ export default function Cookies() {
           <Link href="/privacy">Read the Privacy Policy</Link> or visit the{" "}
           <Link href="/policy-library">Policy Library</Link>.
         </p>
-      </div>
+      </ReadingLayout>
       <PageSections
         sections={[
           {
@@ -61,7 +62,7 @@ export default function Cookies() {
           },
           {
             title: "What the preferences panel shows.",
-            image: "technology",
+            image: "documents",
             paragraphs: [
               "Cookie Preferences explains the current use of essential cookies and shows that optional cookies are not used. It does not offer an advertising or analytics toggle for tools that are not installed.",
               "This notice and the preferences panel should be reviewed before new tracking tools are introduced. Read the Privacy Policy for information about account records and recruitment data, which are separate from the cookies held in your browser.",

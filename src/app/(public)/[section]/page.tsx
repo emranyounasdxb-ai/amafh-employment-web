@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/page-hero";
 import { PageQuestions, PageSections } from "@/components/page-sections";
+import { ReadingLayout } from "@/components/reading-layout";
 import { faq, industries, services } from "@/lib/content";
 import { scene } from "@/lib/imagery";
 import { overviewDepth } from "@/lib/page-depth";
@@ -262,7 +263,7 @@ export default async function PublicPage({ params }: { params: Promise<{ section
         </div>
       )}
       {section === "privacy" && (
-        <div className="prose legal">
+        <ReadingLayout>
           <p>
             AMAFH Employment Services L.L.C uses this portal for recruitment and company hiring
             enquiries. Email hr@amafhemployment.ae to ask about your information.
@@ -315,10 +316,10 @@ export default async function PublicPage({ params }: { params: Promise<{ section
             Hosting, document storage and email services support the portal. Contact AMAFH if you
             need details about where your information is held or how long it is kept.
           </p>
-        </div>
+        </ReadingLayout>
       )}
       {section === "terms" && (
-        <div className="prose legal">
+        <ReadingLayout>
           <h2>Using your account</h2>
           <p>
             Give accurate information and keep your password private. Use a company account only if
@@ -350,13 +351,16 @@ export default async function PublicPage({ params }: { params: Promise<{ section
             suspicious activity or account misuse. Email hr@amafhemployment.ae for help with an
             account or a listing.
           </p>
-        </div>
+        </ReadingLayout>
       )}
       {overviewDepth[section] && (
         <>
           <PageSections sections={overviewDepth[section].sections} />
           {overviewDepth[section].questions.length > 0 && (
-            <PageQuestions questions={overviewDepth[section].questions} />
+            <PageQuestions
+              questions={overviewDepth[section].questions}
+              image={section === "contact" ? "interview" : "contact"}
+            />
           )}
         </>
       )}

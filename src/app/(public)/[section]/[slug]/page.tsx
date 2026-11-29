@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -56,12 +57,15 @@ export default async function Detail({
             </ul>
           )}
           <p>{item.nextStep}</p>
-          <Link href="/employer" className="button">
-            {item.cta}
-          </Link>
-          <p>
-            <Link href="/contact">Contact the AMAFH team</Link>
-          </p>
+          <div className="service-actions">
+            <Link href="/employer" className="button">
+              {item.cta}
+            </Link>
+            <Link href="/contact" className="text-link">
+              Contact the AMAFH team
+              <ArrowUpRight size={20} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
       {detailDepth[item.slug] && (
@@ -69,7 +73,7 @@ export default async function Detail({
           <PageSections sections={detailDepth[item.slug].sections} />
           <PageQuestions
             questions={detailDepth[item.slug].questions}
-            image={item.slug === "construction" ? "safety" : "contact"}
+            image={item.slug === "pro-services" ? "interview" : "contact"}
           />
         </>
       )}

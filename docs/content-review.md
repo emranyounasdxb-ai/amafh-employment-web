@@ -52,6 +52,25 @@ the records still needed rather than presenting an invented certificate. The loc
 database rewrite updates draft records only and records the version as Draft 3.
 Public visibility and publication states are preserved.
 
-The custom Higgsfield imagery is illustrative. It is not presented as company staff,
+The custom generated imagery is illustrative. It is not presented as company staff,
 premises, completed assignments, events or proof of a policy outcome. The supplied
 AMAFH logo remains the source of the brand artwork.
+
+## Typography and image review
+
+The final image set has 24 distinct WebP assets. Casting follows the owner's latest
+direction: South Asian, Filipino and African professionals in contemporary workwear.
+The complete prompt set and asset paths are recorded in `imagery-plan.json`.
+Images are mapped to the purpose of each section. There is no generic image fallback.
+
+Headings use Sora and body copy uses Manrope. Long policy and terms pages now have
+numbered sections, aligned columns and section navigation. Paragraph spacing and
+mobile gutters have been corrected. The wording and policy publication states are
+preserved. Mouse clicks no longer create the focus outline box. Keyboard navigation
+retains a visible focus indicator.
+
+The visual audit also found missing list markers on all five service pages and
+inline links without a clear link treatment on service, industry, policy and
+account pages. Service lists now have aligned brand markers. Related actions share
+one group. Inline text links have an underline. The brand kit reflects the final
+font pairing and paper colour.

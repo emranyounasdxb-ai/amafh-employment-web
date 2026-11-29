@@ -4,6 +4,7 @@ import { loadEnvFile } from "node:process";
 import { promisify } from "node:util";
 import { type BrowserContext, expect, type Locator, type Page, test } from "@playwright/test";
 import { and, eq, inArray, like, or } from "drizzle-orm";
+import { reviewUI } from "./ui-review";
 
 loadEnvFile(".env");
 const { db, pool } = await import("../../src/db");
@@ -109,6 +110,7 @@ test("employer approval, team publication, private CV and candidate tracking", a
     const candidate = await register(candidateContext, 0);
     const employer = await register(employerContext, 1);
     const admin = await adminContext.newPage();
+    await reviewUI(candidate, "candidate-empty");
     await candidate.getByLabel("Phone number").fill("+971500000000");
     await choose(candidate.getByLabel("Preferred emirate"), "Dubai");
     await candidate.getByLabel("Professional headline").fill("Test software applicant");
@@ -134,6 +136,7 @@ test("employer approval, team publication, private CV and candidate tracking", a
     expect((await employerContext.request.get(fileUrl!)).status()).toBe(404);
     expect((await employerContext.request.get("/team/jobs/new")).status()).toBe(404);
     await employer.goto("/employer");
+    await reviewUI(employer, "employer-registration");
     await employer.getByLabel("Company name").fill(`${tag} Company`);
     await employer.getByLabel("Business phone").fill("+971500000001");
     await employer.getByLabel("Industry", { exact: true }).fill("Technology");
@@ -143,6 +146,7 @@ test("employer approval, team publication, private CV and candidate tracking", a
       .fill("Company fixture created only for automated portal acceptance testing.");
     await employer.getByRole("button", { name: "Request company approval" }).click();
     await expect(employer.getByText("Company registration: pending")).toBeVisible();
+    await reviewUI(employer, "employer-pending");
     await signIn(admin, process.env.INITIAL_ADMIN_EMAIL!, process.env.INITIAL_ADMIN_PASSWORD!);
     await admin.goto("/team");
     const review = admin
@@ -153,6 +157,7 @@ test("employer approval, team publication, private CV and candidate tracking", a
     await review.getByRole("button", { name: "Save company review" }).click();
     await expect(review.getByRole("status")).toContainText("Company approved");
     await employer.reload();
+    await reviewUI(employer, "employer-approved");
     await employer.getByLabel("Role title").fill(`${tag} QA specialist`);
     await choose(employer.getByLabel("Job location"), "Dubai");
     await choose(employer.getByLabel("Job category"), "Technology");
@@ -166,6 +171,7 @@ test("employer approval, team publication, private CV and candidate tracking", a
     await admin.goto("/team");
     const requestRow = admin.locator("article").filter({ hasText: `${tag} QA specialist` });
     await requestRow.getByRole("link", { name: "Prepare vacancy" }).click();
+    await reviewUI(admin, "job-creation");
     await choose(admin.getByLabel("Employment type"), "FULL_TIME");
     await choose(admin.getByLabel("Workplace", { exact: true }), "On site");
     await admin
@@ -218,6 +224,7 @@ test("employer approval, team publication, private CV and candidate tracking", a
     expect(digest?.status).toBe("sent");
     expect(digest?.body).toContain(j.slug);
     await candidate.goto(`/jobs/${j.slug}`);
+    await reviewUI(candidate, "job-public-open");
     await expect(candidate.locator('script[type="application/ld+json"]')).toHaveCount(1);
     await candidate.getByRole("button", { name: "Save or unsave job" }).click();
     await expect(candidate.getByText("Job saved to your dashboard")).toBeVisible();
@@ -247,7 +254,9 @@ test("employer approval, team publication, private CV and candidate tracking", a
     await admin.getByLabel("Location or meeting address").fill("Test interview location");
     await admin.getByRole("button", { name: "Schedule interview" }).click();
     await expect(admin.getByText("Interview scheduled. The candidate")).toBeVisible();
+    await reviewUI(admin, "application-management");
     await candidate.goto("/dashboard");
+    await reviewUI(candidate, "candidate-populated");
     await expect(
       candidate.locator(".notice").filter({ hasText: "Test interview location" }).first(),
     ).toBeVisible();
@@ -265,7 +274,28 @@ test("employer approval, team publication, private CV and candidate tracking", a
     await candidate.goto(`/jobs/${j.slug}`);
     await expect(candidate.locator('script[type="application/ld+json"]')).toHaveCount(0);
     await expect(candidate.getByRole("button", { name: "Apply for this role" })).toHaveCount(0);
+    await reviewUI(candidate, "job-public-closed");
     await admin.goto("/team/settings");
+    for (const [route, label] of [
+      ["/team", "recruitment-overview"],
+      ["/team/applications", "applications-list"],
+      ["/team/candidates", "candidate-pool"],
+      [`/team/candidates/${candidateRecord.id}`, "candidate-record"],
+      [`/team/jobs/${j.id}/edit`, "job-editing"],
+      ["/team/policies", "policy-management"],
+      ["/team/settings", "administration"],
+    ]) {
+      if (process.env.AMAFH_UI_AUDIT === "1") {
+        await admin.goto(route);
+        await reviewUI(admin, label);
+      }
+    }
+    if (process.env.AMAFH_UI_AUDIT === "1") {
+      const [policy] = await db.select({ id: s.policyPage.id }).from(s.policyPage).limit(1);
+      await admin.goto(`/team/policies/${policy.id}`);
+      await reviewUI(admin, "policy-editing");
+      await admin.goto("/team/settings");
+    }
     await admin.getByLabel("Verified team email").fill(emails[0]);
     await choose(admin.getByLabel("Team role"), "recruiter");
     await admin.getByRole("button", { name: "Update team access" }).click();

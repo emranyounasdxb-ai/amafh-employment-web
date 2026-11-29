@@ -47,16 +47,16 @@ export default async function Home() {
         <div className="story-images" data-reveal="scale">
           <div className="story-photo" data-parallax>
             <Image
-              src="/images/career-portrait.jpg"
-              alt="A professional in her workplace"
+              src={scene("portrait").src}
+              alt={scene("portrait").alt}
               fill
               sizes="(max-width: 760px) 75vw, 34vw"
             />
           </div>
           <div className="story-photo-small">
             <Image
-              src="/images/people-at-work.jpg"
-              alt="People discussing their work together"
+              src={scene("onboarding").src}
+              alt={scene("onboarding").alt}
               fill
               sizes="(max-width: 760px) 45vw, 22vw"
             />
@@ -120,7 +120,7 @@ export default async function Home() {
             <div className="opportunity-empty" data-reveal="up">
               <div className="opportunity-graphic" aria-hidden="true">
                 <Image
-                  src={scene("candidate").src}
+                  src={scene("technology").src}
                   alt=""
                   fill
                   sizes="(max-width: 760px) 80vw, 240px"
@@ -160,8 +160,8 @@ export default async function Home() {
       >
         <div className="service-visual" data-reveal="scale">
           <Image
-            src="/images/working-together.jpg"
-            alt="Colleagues working side by side"
+            src={scene("team").src}
+            alt={scene("team").alt}
             fill
             sizes="(max-width: 760px) 100vw, 42vw"
           />
@@ -300,12 +300,13 @@ export default async function Home() {
             </Link>
           </div>
           <div className="statement-outline" aria-hidden="true" />
-          <img
+          <Image
             className="statement-brand-image"
-            src="/brand/mark-web.png"
+            src={scene("brand").src}
             alt=""
-            width="512"
-            height="512"
+            width={1536}
+            height={1024}
+            sizes="(max-width: 760px) 200px, 360px"
           />
         </div>
       </section>
@@ -330,8 +331,8 @@ export default async function Home() {
         </div>
         <div className="employer-feature-image" data-reveal="scale">
           <Image
-            src="/images/people-at-work.jpg"
-            alt="A group of colleagues in conversation"
+            src={scene("responsibility").src}
+            alt={scene("responsibility").alt}
             fill
             sizes="(max-width: 760px) 100vw, 50vw"
           />

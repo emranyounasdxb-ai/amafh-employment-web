@@ -1,5 +1,44 @@
 import { expect, test } from "@playwright/test";
 
+test("pointer input stays clean while keyboard navigation keeps a visible focus", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const search = page.locator('input[name="q"]');
+  await search.click();
+  await expect(search).toBeFocused();
+  expect(await search.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe("none");
+  await search.fill("Coordinator");
+  expect(await search.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe("none");
+  await page.keyboard.press("Tab");
+  const keyboardOutline = await page.evaluate(
+    () => getComputedStyle(document.activeElement!).outlineWidth,
+  );
+  expect(Number.parseFloat(keyboardOutline)).toBeGreaterThan(0);
+});
+
+test("long pages have spaced sections, working navigation and paired type", async ({ page }) => {
+  for (const route of ["/terms", "/privacy", "/cookies-policy"]) {
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const fonts = await page.evaluate(() => ({
+      heading: getComputedStyle(document.querySelector("h1")!).fontFamily,
+      body: getComputedStyle(document.body).fontFamily,
+    }));
+    expect(fonts.heading).not.toBe(fonts.body);
+    const nav = page.getByRole("navigation", { name: "On this page", exact: true });
+    await expect(nav).toBeVisible();
+    await nav.getByRole("link").nth(1).click();
+    await expect(page).toHaveURL(/#reading-section-2$/);
+    await expect(page.locator("#reading-section-2")).toBeInViewport();
+    await page.setViewportSize({ width: 375, height: 812 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    await page.setViewportSize({ width: 1440, height: 900 });
+  }
+});
+
 test("slideshow can advance, pause and be used with reduced motion", async ({ page }) => {
   await page.goto("/");
   await page.mouse.move(0, 0);

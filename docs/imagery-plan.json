@@ -1,137 +1,250 @@
 {
-  "provider": "Higgsfield MCP",
-  "model": "gpt_image_2_6",
-  "quality": "high",
-  "resolution": "2k",
-  "output_format": "webp",
-  "aspect_ratio": "3:2",
+  "provider": "Built-in image generator",
   "purpose": "Illustrative website imagery. Never evidence of actual AMAFH staff, premises, clients, projects or certifications.",
   "direction": "Premium editorial campaign photograph for AMAFH Employment, a recruitment and staffing business in Dubai. Authentic contemporary UAE work environment. Warm natural daylight, carefully composed medium format photography, natural skin and material texture, correct anatomy, restrained charcoal, warm ivory, sand and a small fuchsia pink brand accent. Candid focused people rather than a posed handshake. Keep important subjects within the central sixty percent for responsive cropping. No readable text, logos, watermark, certificates, invented company claims, neon lighting, plastic skin or science fiction. Each scene should feel specific, observed and professionally art directed. Photograph only, landscape 3:2.",
+  "casting": "South Asian, Filipino and African professionals in contemporary workwear. No Arab people or Emirati national dress. Check all background figures as well. Office architecture and document still life contain no people.",
+  "encoding": "WebP, quality 86. Versioned filenames keep replaced draft images out of browser caches.",
   "items": [
     {
       "index": 0,
       "key": "recruitment",
       "status": "completed",
-      "job_id": "6d5632fa-1fa2-48c1-b8f3-eea05f52b6bb",
-      "scene": "Three professionals discussing a recruitment portfolio in a Dubai business office."
+      "scene": "Three professionals discussing an open unbranded recruitment portfolio at a meeting table: an Indian woman recruiter, a Filipino male candidate and a Kenyan female colleague. All three wearing contemporary shirts, blouses and tailored trousers. Wide balanced framing, quiet bright Dubai office, no other people visible.",
+      "provider": "Built-in image generator",
+      "source_file": "exec-2c91b163-d010-4489-8402-67267eaac207.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: Three professionals discussing an open unbranded recruitment portfolio at a meeting table: an Indian woman recruiter, a Filipino male candidate and a Kenyan female colleague. All three wearing contemporary shirts, blouses and tailored trousers. Wide balanced framing, quiet bright Dubai office, no other people visible.",
+      "output": "public/images/generated/recruitment-v2.webp"
     },
     {
       "index": 1,
       "key": "construction",
       "status": "completed",
-      "job_id": "8eeed511-52ad-49a3-998f-0d0b93ae5b75",
-      "scene": "A woman site engineer and a male supervisor reviewing a plan on a safe UAE construction site with proper PPE."
+      "scene": "An Indian woman site engineer and a Nepalese male supervisor checking a drawing outdoors at a safe UAE construction site. Both wearing correctly fitted hard hats, reflective vests and work clothing. Wider environmental framing, cranes and unfinished structure in the distance. No other people visible.",
+      "provider": "Built-in image generator",
+      "source_file": "exec-3a09b016-f2b5-48f7-997f-04a0f77ccb32.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: An Indian woman site engineer and a Nepalese male supervisor checking a drawing outdoors at a safe UAE construction site. Both wearing correctly fitted hard hats, reflective vests and work clothing. Wider environmental framing, cranes and unfinished structure in the distance. No other people visible.",
+      "output": "public/images/generated/construction-v2.webp"
     },
     {
       "index": 2,
       "key": "employer",
-      "scene": "An Emirati business owner and a South Asian female operations lead planning a growing team in a bright Dubai meeting room. They are leaning over a floor plan and neutral planning cards, a subtle fuchsia notebook on the table, a city skyline out of focus. Wider environmental framing with two people, genuine thoughtful expressions, composed architectural lines and daylight. No handshake."
+      "scene": "An Indian woman business owner and a Filipino male operations lead planning headcount at a table with plain planning cards and a floor plan. Contemporary Dubai office, dark tailored jackets and neutral shirts, genuine thoughtful expressions, wide environmental framing. No other people visible.",
+      "status": "completed",
+      "provider": "Built-in image generator",
+      "source_file": "exec-57a6eab4-0601-4e0d-bb7f-81b46423befd.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: An Indian woman business owner and a Filipino male operations lead planning headcount at a table with plain planning cards and a floor plan. Contemporary Dubai office, dark tailored jackets and neutral shirts, genuine thoughtful expressions, wide environmental framing. No other people visible.",
+      "output": "public/images/generated/employer-v2.webp"
     },
     {
       "index": 3,
       "key": "hr",
-      "scene": "A female Middle Eastern HR professional and a Filipino male colleague discussing employee onboarding at a warm contemporary Dubai office. Open unbranded folders, a blank planning board and a small fuchsia desk object. Respectful focused conversation, modest professional clothing, natural facial expressions, side lit editorial composition, no readable private data."
+      "scene": "A Sri Lankan woman HR professional explaining a blank employee onboarding checklist to a Kenyan male colleague, in a quiet modern Dubai office with pale walls and soft daylight. Contemporary blouse and shirt, side view, natural hands, no other people visible.",
+      "status": "completed",
+      "provider": "Built-in image generator",
+      "source_file": "exec-723411f8-3232-41cf-80f4-db4203e59f34.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: A Sri Lankan woman HR professional explaining a blank employee onboarding checklist to a Kenyan male colleague, in a quiet modern Dubai office with pale walls and soft daylight. Contemporary blouse and shirt, side view, natural hands, no other people visible.",
+      "output": "public/images/generated/hr-v2.webp"
     },
     {
       "index": 4,
       "key": "portrait",
-      "scene": "An environmental portrait of a confident South Asian woman professional in her early thirties in a contemporary Dubai office, dressed in a modest ivory blouse and charcoal tailored trousers. Relaxed natural posture, looking just past the camera, warm window light, natural textured skin, an architectural office and distant city background. Frame from waist up, substantial breathing room and a subtle fuchsia accent away from her face. No generic grin or influencer pose."
+      "scene": "Environmental waist-up portrait of a confident Filipino woman professional in a modest ivory blouse and charcoal tailored trousers, standing by a plain warm stone wall in an airy Dubai coworking office. Natural textured skin, relaxed posture, looking slightly past the camera. No other people visible, no reflections of people.",
+      "status": "completed",
+      "provider": "Built-in image generator",
+      "source_file": "exec-f777e2f7-772d-40d1-9bbe-80078d598501.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: Environmental waist-up portrait of a confident Filipino woman professional in a modest ivory blouse and charcoal tailored trousers, standing by a plain warm stone wall in an airy Dubai coworking office. Natural textured skin, relaxed posture, looking slightly past the camera. No other people visible, no reflections of people.",
+      "output": "public/images/generated/portrait-v2.webp"
     },
     {
       "index": 5,
       "key": "payroll",
-      "scene": "A careful payroll administration scene in a Dubai office. A male Filipino finance professional and a female Arab colleague reviewing a calculator, an unbranded laptop angled away from the camera and neatly aligned blank report sheets. Close environmental composition of the real work, both faces partially visible, considered hands, a single fuchsia pen, warm daylight and pale stone desk. No visible salary details or bank credentials."
+      "scene": "An Indian male finance administrator and a Filipino female colleague reviewing a calculator and plain payroll report sheets at a pale office desk. Tight environmental view with hands and faces, unbranded laptop turned away, one small pink pen, natural daylight. No other people visible.",
+      "status": "completed",
+      "provider": "Built-in image generator",
+      "source_file": "exec-648f6938-8195-4a39-8f0e-b22eb71bef01.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: An Indian male finance administrator and a Filipino female colleague reviewing a calculator and plain payroll report sheets at a pale office desk. Tight environmental view with hands and faces, unbranded laptop turned away, one small pink pen, natural daylight. No other people visible.",
+      "output": "public/images/generated/payroll-v2.webp"
     },
     {
       "index": 6,
       "key": "pro",
-      "scene": "A Dubai document coordination consultation at a refined office desk. An Emirati professional in a contemporary charcoal suit and a South Asian woman coordinator reviewing neatly arranged plain folders. A softly blurred UAE city background, a small fuchsia folder tab, natural gestures, warm stone and walnut interior. Documents are blank and unbranded; no passports, official seals, government logos or fabricated approvals."
+      "scene": "A Pakistani woman document coordinator and a Bangladeshi male business professional checking plain folders together at a walnut table. Modern blouses and shirts, calm focused expressions, refined Dubai office with a warm neutral wall, close documentary framing. No other people visible.",
+      "status": "completed",
+      "provider": "Built-in image generator",
+      "source_file": "exec-37c15b4a-3f7b-4112-b27f-177ec146acac.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: A Pakistani woman document coordinator and a Bangladeshi male business professional checking plain folders together at a walnut table. Modern blouses and shirts, calm focused expressions, refined Dubai office with a warm neutral wall, close documentary framing. No other people visible.",
+      "output": "public/images/generated/pro-v2.webp"
     },
     {
       "index": 7,
       "key": "documents",
-      "scene": "An elegant close-up editorial still life of organised work documents at a pale travertine desk: plain ivory folders, a charcoal document wallet, a fuchsia paper tab, a pen and a pair of glasses. A professional person's hand checks the order of the pages. Rich natural material texture, strong architectural daylight and restrained shadows. No readable writing, identity documents, stamps or signatures."
+      "scene": "Object-only editorial still life of plain folders, a charcoal document wallet, pen and reading glasses on warm ivory travertine. No people or hands.",
+      "source_file": "exec-db1b5e53-6295-4034-a841-5c15cede630b.png",
+      "status": "completed",
+      "provider": "Built-in image generator",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium recruitment website document still life, landscape 3:2, high resolution. Photograph only objects on a warm ivory travertine desk: neatly organised plain ivory folders, a closed charcoal document wallet, a fuchsia paper tab, black pen and simple reading glasses. Architectural window light, beautiful tactile real materials, refined natural shadow, carefully composed close view. Absolutely no people, human bodies, faces, arms, hands, clothing or reflections of people anywhere. No readable text, logos, passport, seals, stamps, certificates, signatures or watermarks. The entire picture is an object-only still life. Premium AMAFH Employment brand palette of ivory, charcoal and a small fuchsia accent.",
+      "output": "public/images/generated/documents-v3.webp"
     },
     {
       "index": 8,
       "key": "security",
-      "scene": "A professional East African male security officer and a South Asian female site coordinator discussing the start of a shift in the airy lobby of a contemporary Dubai commercial building. Simple unbranded charcoal uniforms, practical equipment, visitor desk, calm alert expressions. Daylight, stone architecture and subtle fuchsia detail on a stationary folder. No weapons, police insignia, tactical styling or badges implying an accreditation."
+      "scene": "A professional East African male security officer and a South Asian female site coordinator discussing the start of a shift in the airy lobby of a contemporary Dubai commercial building. Simple unbranded charcoal uniforms, practical equipment, visitor desk, calm alert expressions. Daylight, stone architecture and subtle fuchsia detail on a stationary folder. No weapons, police insignia, tactical styling or badges implying an accreditation.",
+      "source_file": "exec-b6802657-d51e-4af8-9329-5eb9b9332be4.png",
+      "status": "completed",
+      "provider": "Built-in image generator",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium recruitment website editorial image, landscape 3:2, high resolution. Premium editorial campaign photograph for AMAFH Employment, a recruitment and staffing business in Dubai. Authentic contemporary UAE work environment. Warm natural daylight, carefully composed medium format photography, natural skin and material texture, correct anatomy, restrained charcoal, warm ivory, sand and a small fuchsia pink brand accent. Candid focused people rather than a posed handshake. Keep important subjects within the central sixty percent for responsive cropping. No readable text, logos, watermark, certificates, invented company claims, neon lighting, plastic skin or science fiction. Each scene should feel specific, observed and professionally art directed. Photograph only, landscape 3:2. Primary scene: A professional East African male security officer and a South Asian female site coordinator discussing the start of a shift in the airy lobby of a contemporary Dubai commercial building. Simple unbranded charcoal uniforms, practical equipment, visitor desk, calm alert expressions. Daylight, stone architecture and subtle fuchsia detail on a stationary folder. No weapons, police insignia, tactical styling or badges implying an accreditation.",
+      "output": "public/images/generated/security-v2.webp"
     },
     {
       "index": 9,
       "key": "facilities",
-      "scene": "A Filipino woman facilities professional and a South Asian male supervisor checking a bright contemporary office common area in Dubai. Professional modest workwear, appropriate gloves for the task, an orderly unbranded cleaning trolley in the background, clean stone surfaces and abundant daylight. Competent respectful teamwork, not a posed advertisement. A small fuchsia label on a blank checklist folder. No chemical brand names or safety claims."
+      "scene": "A Filipino woman facilities professional and a South Asian male supervisor checking a bright contemporary office common area in Dubai. Professional modest workwear, appropriate gloves for the task, an orderly unbranded cleaning trolley in the background, clean stone surfaces and abundant daylight. Competent respectful teamwork, not a posed advertisement. A small fuchsia label on a blank checklist folder. No chemical brand names or safety claims.",
+      "source_file": "exec-d7b667e4-1126-48e6-aa4a-c9a7f154e5ef.png",
+      "status": "completed",
+      "provider": "Built-in image generator",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium recruitment website editorial image, landscape 3:2, high resolution. Premium editorial campaign photograph for AMAFH Employment, a recruitment and staffing business in Dubai. Authentic contemporary UAE work environment. Warm natural daylight, carefully composed medium format photography, natural skin and material texture, correct anatomy, restrained charcoal, warm ivory, sand and a small fuchsia pink brand accent. Candid focused people rather than a posed handshake. Keep important subjects within the central sixty percent for responsive cropping. No readable text, logos, watermark, certificates, invented company claims, neon lighting, plastic skin or science fiction. Each scene should feel specific, observed and professionally art directed. Photograph only, landscape 3:2. Primary scene: A Filipino woman facilities professional and a South Asian male supervisor checking a bright contemporary office common area in Dubai. Professional modest workwear, appropriate gloves for the task, an orderly unbranded cleaning trolley in the background, clean stone surfaces and abundant daylight. Competent respectful teamwork, not a posed advertisement. A small fuchsia label on a blank checklist folder. No chemical brand names or safety claims.",
+      "output": "public/images/generated/facilities-v2.webp"
     },
     {
       "index": 10,
       "key": "logistics",
-      "scene": "A Middle Eastern female logistics coordinator and a South Asian male operations colleague reviewing a tablet safely beside loading operations at a contemporary UAE distribution facility. Correct reflective vests, orderly loading bays and unbranded delivery vehicles softly blurred behind them. Warm early morning light, composed documentary detail, a subtle fuchsia clipboard. No dangerous vehicle positioning, logos or readable shipping records."
+      "scene": "A Kenyan woman logistics coordinator and a Nepalese male operations colleague reviewing a tablet safely beside a UAE distribution loading bay. Both in reflective vests and work trousers, trucks and pallet bays at a safe distance, wide early morning documentary framing. No other people visible.",
+      "source_file": "exec-9f521527-c6e6-4185-a43b-91fd7b07b8db.png",
+      "status": "completed",
+      "provider": "Built-in image generator",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: A Kenyan woman logistics coordinator and a Nepalese male operations colleague reviewing a tablet safely beside a UAE distribution loading bay. Both in reflective vests and work trousers, trucks and pallet bays at a safe distance, wide early morning documentary framing. No other people visible.",
+      "output": "public/images/generated/logistics-v2.webp"
     },
     {
       "index": 11,
       "key": "warehouse",
-      "scene": "A well organised Dubai warehouse with two skilled adult staff discussing inventory at a safe marked pedestrian aisle. Neat pallet racks and neutral unbranded cartons, correct reflective workwear, a handheld scanner and clipboard, natural human scale. Warm skylight, practical believable equipment, architectural perspective and restrained charcoal and sand palette. No people under raised loads, moving machinery, text or logos."
+      "scene": "A Bangladeshi male warehouse worker and a Filipino female inventory supervisor checking cartons using a scanner and clipboard in a marked pedestrian aisle. Proper reflective workwear, tidy racks, safe warehouse environment, skylight. Wider architectural composition, no other people visible.",
+      "source_file": "exec-7d206600-88da-40e6-9be6-54c88ef5c7ae.png",
+      "status": "completed",
+      "provider": "Built-in image generator",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: A Bangladeshi male warehouse worker and a Filipino female inventory supervisor checking cartons using a scanner and clipboard in a marked pedestrian aisle. Proper reflective workwear, tidy racks, safe warehouse environment, skylight. Wider architectural composition, no other people visible.",
+      "output": "public/images/generated/warehouse-v2.webp"
     },
     {
       "index": 12,
       "key": "safety",
-      "scene": "A practical site safety induction in the UAE. A woman site supervisor explains a plain illustrated safety checklist to two adult workers wearing properly fitted hard hats, reflective vests and safety glasses in a designated sheltered induction area. Safe railings and a distant construction site, calm attentive interaction and realistic PPE. Warm morning light, a subtle fuchsia folder, no certificates or claims of completed AMAFH training."
+      "scene": "A Sri Lankan woman site supervisor explaining a plain pictorial safety checklist to an Indian man and a Filipino man in a sheltered UAE site induction area. Everyone wears properly fitted hard hats, reflective vests, protective work clothes and safety glasses. Safe railings, natural morning light, no other people visible.",
+      "source_file": "exec-9c437d5e-5633-4880-9e17-73c90d63802f.png",
+      "status": "completed",
+      "provider": "Built-in image generator",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: A Sri Lankan woman site supervisor explaining a plain pictorial safety checklist to an Indian man and a Filipino man in a sheltered UAE site induction area. Everyone wears properly fitted hard hats, reflective vests, protective work clothes and safety glasses. Safe railings, natural morning light, no other people visible.",
+      "output": "public/images/generated/safety-v2.webp"
     },
     {
       "index": 13,
       "key": "onboarding",
-      "scene": "A first-day workplace introduction at a Dubai office. A female Arab HR coordinator welcomes a South Asian male professional at a shared work table, pointing to a simple unbranded welcome folder and an open laptop with an unreadable neutral screen. Their conversation feels natural and respectful, not a handshake pose. Warm daylight, ivory and charcoal palette, a single fuchsia notebook. Diverse adult colleagues softly out of focus."
+      "scene": "A Nepalese woman HR coordinator introducing a Filipino male new starter to his desk in a modern Dubai office. They look at a plain welcome folder with natural attentive expressions, contemporary modest business clothing, warm daylight, horizontal candid framing. No handshake, no other people visible.",
+      "source_file": "exec-10f7425f-0d1a-4ece-9a8b-4e2951337b95.png",
+      "provider": "Built-in image generator",
+      "status": "completed",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: A Nepalese woman HR coordinator introducing a Filipino male new starter to his desk in a modern Dubai office. They look at a plain welcome folder with natural attentive expressions, contemporary modest business clothing, warm daylight, horizontal candid framing. No handshake, no other people visible.",
+      "output": "public/images/generated/onboarding-v2.webp"
     },
     {
       "index": 14,
       "key": "interview",
-      "scene": "A thoughtful recruitment interview in a contemporary Dubai meeting room. A Filipino woman candidate in modest business clothing talks with a Middle Eastern female recruiter, both listening attentively across a pale stone table. A plain notebook and a glass of water, gentle UAE city view, quiet considered composition. Authentic expression and hand anatomy, warm side light, subtle fuchsia stationery. No scripted smiles, text or brand marks."
+      "scene": "A Nigerian woman recruiter interviewing an Indian male candidate across a pale table in a contemporary Dubai office. Both in refined everyday business clothing, a plain notebook and glass of water, courtyard greenery beyond, thoughtful candid expressions and realistic hands. No other people visible.",
+      "source_file": "exec-bc648d65-4a0c-4abb-8886-23935e67a24f.png",
+      "provider": "Built-in image generator",
+      "status": "completed",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: A Nigerian woman recruiter interviewing an Indian male candidate across a pale table in a contemporary Dubai office. Both in refined everyday business clothing, a plain notebook and glass of water, courtyard greenery beyond, thoughtful candid expressions and realistic hands. No other people visible.",
+      "output": "public/images/generated/interview-v2.webp"
     },
     {
       "index": 15,
       "key": "candidate",
-      "scene": "A South Asian adult job seeker carefully updating a CV on a laptop in a calm bright Dubai coworking lounge. Three-quarter side view with face and hands visible, a notebook, a glass of water and a single fuchsia accent on the desk. Thoughtful focused expression, casual modest professional clothing, sophisticated natural daylight. The laptop screen is angled and unreadable, with no fabricated portal UI or personal data."
+      "scene": "A Filipino male job seeker carefully updating his CV on an unbranded laptop at a quiet Dubai coworking lounge. Three-quarter side view, simple shirt, notebook and glass of water, soft window light, a pink bookmark. No other people visible, no reflections of people.",
+      "source_file": "exec-d087711e-3301-4f6a-99ba-6e9cfd02a13b.png",
+      "provider": "Built-in image generator",
+      "status": "completed",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: A Filipino male job seeker carefully updating his CV on an unbranded laptop at a quiet Dubai coworking lounge. Three-quarter side view, simple shirt, notebook and glass of water, soft window light, a pink bookmark. No other people visible, no reflections of people.",
+      "output": "public/images/generated/candidate-v2.webp"
     },
     {
       "index": 16,
       "key": "contact",
-      "scene": "A friendly professional customer support scene in a contemporary Dubai business office. An Arab woman coordinator with a discreet telephone headset listening attentively at a clear desk, with another colleague softly blurred in the background. Natural expression, modest ivory work clothing, warm architectural light, charcoal equipment and a single fuchsia notebook. No exaggerated grin, screens with readable data or brand signage."
+      "scene": "A Sri Lankan woman customer support professional wearing a discreet telephone headset at a clear desk, listening attentively. Modest contemporary blouse, dark monitor edge, small pink notebook, warm neutral office background. Natural expression, no other people visible, no reflections of people.",
+      "source_file": "exec-8f1f6acd-5db8-4695-95e9-44a364df7273.png",
+      "provider": "Built-in image generator",
+      "status": "completed",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: A Sri Lankan woman customer support professional wearing a discreet telephone headset at a clear desk, listening attentively. Modest contemporary blouse, dark monitor edge, small pink notebook, warm neutral office background. Natural expression, no other people visible, no reflections of people.",
+      "output": "public/images/generated/contact-v2.webp"
     },
     {
       "index": 17,
       "key": "office",
-      "scene": "Architectural editorial photograph of a contemporary Dubai business reception and meeting area, not a real identified company office. Travertine, walnut, warm ivory walls, a sculptural charcoal chair, a discreet fuchsia cushion and tall windows showing a soft city view. Inviting but believable scale, calm morning daylight, meticulous material texture and carefully composed perspective. No company names, logos or address signage."
+      "scene": "Architectural editorial photograph of an empty contemporary Dubai business reception and meeting area. Travertine, walnut, warm ivory walls, a sculptural charcoal chair, a small fuchsia cushion and tall windows. Believable workplace scale, soft morning light. Absolutely no people anywhere, including behind glass, in the background or in reflections. No company names or signs.",
+      "source_file": "exec-03612b8d-933b-4508-a534-e7ba5957f966.png",
+      "provider": "Built-in image generator",
+      "status": "completed",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: Architectural editorial photograph of an empty contemporary Dubai business reception and meeting area. Travertine, walnut, warm ivory walls, a sculptural charcoal chair, a small fuchsia cushion and tall windows. Believable workplace scale, soft morning light. Absolutely no people anywhere, including behind glass, in the background or in reflections. No company names or signs.",
+      "output": "public/images/generated/office-v2.webp"
     },
     {
       "index": 18,
       "key": "privacy",
-      "scene": "A refined conceptual editorial still life about private recruitment records. A closed charcoal document case and a small matte fuchsia lock on an ivory architectural shelf, with plain sealed envelopes and subtle window shadows. Tactile materials, real photographic studio quality, precise geometry and generous negative space. No text, badges, code rain, neon cyberpunk graphics, certificates or claims about any security standard."
+      "scene": "A refined conceptual editorial still life about private recruitment records. A closed charcoal document case and a small matte fuchsia lock on an ivory architectural shelf, with plain sealed envelopes and subtle window shadows. Tactile materials, real photographic studio quality, precise geometry and generous negative space. No text, badges, code rain, neon cyberpunk graphics, certificates or claims about any security standard.",
+      "source_file": "exec-cccf97a2-c2c2-43b2-98f0-e32cb575d84a.png",
+      "provider": "Built-in image generator",
+      "status": "completed",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium recruitment website editorial image, landscape 3:2, high resolution. Premium editorial campaign photograph for AMAFH Employment, a recruitment and staffing business in Dubai. Authentic contemporary UAE work environment. Warm natural daylight, carefully composed medium format photography, natural skin and material texture, correct anatomy, restrained charcoal, warm ivory, sand and a small fuchsia pink brand accent. Candid focused people rather than a posed handshake. Keep important subjects within the central sixty percent for responsive cropping. No readable text, logos, watermark, certificates, invented company claims, neon lighting, plastic skin or science fiction. Each scene should feel specific, observed and professionally art directed. Photograph only, landscape 3:2. Primary scene: A refined conceptual editorial still life about private recruitment records. A closed charcoal document case and a small matte fuchsia lock on an ivory architectural shelf, with plain sealed envelopes and subtle window shadows. Tactile materials, real photographic studio quality, precise geometry and generous negative space. No text, badges, code rain, neon cyberpunk graphics, certificates or claims about any security standard. Architectural close detail, studio-quality observed materials. No people or faces. No city skyline.",
+      "output": "public/images/generated/privacy-v2.webp"
     },
     {
       "index": 19,
       "key": "sustainability",
-      "scene": "A quiet contemporary UAE office scene focused on practical environmental care: reusable glass water bottle, a healthy small plant, daylight on warm stone, plain reused paper folders and a single restrained fuchsia notebook. Architectural editorial still life with real material texture and soft shadows. No green certification logos, environmental labels, invented metrics, text or implication of an AMAFH project outcome."
+      "scene": "A quiet contemporary UAE office scene focused on practical environmental care: reusable glass water bottle, a healthy small plant, daylight on warm stone, plain reused paper folders and a single restrained fuchsia notebook. Architectural editorial still life with real material texture and soft shadows. No green certification logos, environmental labels, invented metrics, text or implication of an AMAFH project outcome.",
+      "source_file": "exec-40429b22-cd95-477b-b178-ec9f47d13f98.png",
+      "provider": "Built-in image generator",
+      "status": "completed",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium recruitment website editorial image, landscape 3:2, high resolution. Premium editorial campaign photograph for AMAFH Employment, a recruitment and staffing business in Dubai. Authentic contemporary UAE work environment. Warm natural daylight, carefully composed medium format photography, natural skin and material texture, correct anatomy, restrained charcoal, warm ivory, sand and a small fuchsia pink brand accent. Candid focused people rather than a posed handshake. Keep important subjects within the central sixty percent for responsive cropping. No readable text, logos, watermark, certificates, invented company claims, neon lighting, plastic skin or science fiction. Each scene should feel specific, observed and professionally art directed. Photograph only, landscape 3:2. Primary scene: A quiet contemporary UAE office scene focused on practical environmental care: reusable glass water bottle, a healthy small plant, daylight on warm stone, plain reused paper folders and a single restrained fuchsia notebook. Architectural editorial still life with real material texture and soft shadows. No green certification logos, environmental labels, invented metrics, text or implication of an AMAFH project outcome. Architectural close detail, studio-quality observed materials. No people or faces. No city skyline.",
+      "output": "public/images/generated/sustainability-v2.webp"
     },
     {
       "index": 20,
       "key": "responsibility",
-      "scene": "A respectful workplace conversation in Dubai between an East African woman professional, a South Asian man and an Arab woman colleague at a round table. All adults with equal visual prominence, thoughtful engaged expressions, modest contemporary professional clothing and diverse real-life features. Warm ivory and charcoal architecture, a restrained fuchsia detail, natural daylight. No staged corporate high-five, charity event, statistics, badges or social programme claims."
+      "scene": "A Kenyan woman, a Pakistani man and a Filipino woman in a respectful workplace conversation around a round table. All three in contemporary shirts, blouses and tailored business clothes, equal prominence, genuine attentive expressions, a pale Dubai courtyard office, discreet pink stationery. No other people visible.",
+      "source_file": "exec-83a6eafb-0e34-45e5-9a4e-a3d549ed0dd3.png",
+      "provider": "Built-in image generator",
+      "status": "completed",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: A Kenyan woman, a Pakistani man and a Filipino woman in a respectful workplace conversation around a round table. All three in contemporary shirts, blouses and tailored business clothes, equal prominence, genuine attentive expressions, a pale Dubai courtyard office, discreet pink stationery. No other people visible.",
+      "output": "public/images/generated/responsibility-v2.webp"
     },
     {
       "index": 21,
       "key": "technology",
-      "scene": "An editorial still life about a private candidate workspace: a slim unbranded laptop partly closed, a charcoal folder and a sculptural small fuchsia glass object on a warm ivory desk, a soft Dubai city reflection in the window. Clean architectural composition, tactile real surfaces, warm natural light. No readable screen, invented software interface, text, code, circuit pattern or blue neon."
+      "scene": "An editorial still life about a private candidate workspace: a slim unbranded laptop partly closed, a charcoal folder and a sculptural small fuchsia glass object on a warm ivory desk, a soft Dubai city reflection in the window. Clean architectural composition, tactile real surfaces, warm natural light. No readable screen, invented software interface, text, code, circuit pattern or blue neon.",
+      "source_file": "exec-4fd8c74a-0c35-4345-b834-18eca0cf62ab.png",
+      "provider": "Built-in image generator",
+      "status": "completed",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium recruitment website editorial image, landscape 3:2, high resolution. Premium editorial campaign photograph for AMAFH Employment, a recruitment and staffing business in Dubai. Authentic contemporary UAE work environment. Warm natural daylight, carefully composed medium format photography, natural skin and material texture, correct anatomy, restrained charcoal, warm ivory, sand and a small fuchsia pink brand accent. Candid focused people rather than a posed handshake. Keep important subjects within the central sixty percent for responsive cropping. No readable text, logos, watermark, certificates, invented company claims, neon lighting, plastic skin or science fiction. Each scene should feel specific, observed and professionally art directed. Photograph only, landscape 3:2. Primary scene: An editorial still life about a private candidate workspace: a slim unbranded laptop partly closed, a charcoal folder and a sculptural small fuchsia glass object on a warm ivory desk, a soft Dubai city reflection in the window. Clean architectural composition, tactile real surfaces, warm natural light. No readable screen, invented software interface, text, code, circuit pattern or blue neon.",
+      "output": "public/images/generated/technology-v2.webp"
     },
     {
       "index": 22,
       "key": "team",
-      "scene": "A candid moment between four adult professionals in a contemporary Dubai office, Arab, South Asian, Filipino and East African colleagues discussing work around a standing table. Genuine different expressions, modest refined professional clothes, naturally placed hands, no one looking straight at the camera. Warm architectural daylight, travertine and walnut, discreet fuchsia stationery. High-end documentary editorial photography. Not a named or actual company team, no logo or claim of an AMAFH event."
+      "scene": "A candid discussion among four colleagues in a modern Dubai workspace: an Indian man, a Filipino woman, a Kenyan man and a Sri Lankan woman. All in contemporary shirts, blouses and tailored trousers. Standing around a high project table, calm natural expressions, warm window light, a small pink folder. Wide framing, no other people visible.",
+      "source_file": "exec-1c8b1121-6a7a-453e-a1dc-c07b60bfadaa.png",
+      "provider": "Built-in image generator",
+      "status": "completed",
+      "prompt": "Use case: photorealistic-natural. Asset type: website editorial photograph. Premium candid editorial photography for AMAFH Employment, a recruitment business in the UAE. All people depicted, including any background figures, are exclusively South Asian, Filipino or East African adults. No Arab people. Clothing is contemporary everyday professional workwear appropriate to the task. No kandura, abaya, ghutra or traditional national dress. Natural skin texture, believable faces and hands. Warm ivory, charcoal, sand and a restrained fuchsia accent. Landscape 3:2, high resolution. Keep main subjects centrally framed for responsive crops. No text, logos, watermarks, fabricated certificates, exaggerated grins, handshake poses or blue neon.  Scene: A candid discussion among four colleagues in a modern Dubai workspace: an Indian man, a Filipino woman, a Kenyan man and a Sri Lankan woman. All in contemporary shirts, blouses and tailored trousers. Standing around a high project table, calm natural expressions, warm window light, a small pink folder. Wide framing, no other people visible.",
+      "output": "public/images/generated/team-v2.webp"
     },
     {
       "index": 23,
       "key": "brand",
       "kind": "sculpture",
-      "scene": "Create an exceptionally art-directed abstract brand sculpture photograph for a premium Dubai recruitment website. One continuous wide folded ribbon in lacquered fuchsia pink and deep magenta, forming an ascending open arch with a triangular negative space. It is an abstract sculpture, not a letter, logo or replacement for supplied brand artwork. Place it on a matte warm-ivory architectural plinth against an unbroken charcoal studio surface. Strong tasteful directional studio light, delicate material reflections, precise folds, tactile photorealistic rendering and balanced negative space. A sophisticated physical object, no floating blobs, no blue, no text, no watermark. Landscape 3:2."
+      "scene": "Create an exceptionally art-directed abstract brand sculpture photograph for a premium Dubai recruitment website. One continuous wide folded ribbon in lacquered fuchsia pink and deep magenta, forming an ascending open arch with a triangular negative space. It is an abstract sculpture, not a letter, logo or replacement for supplied brand artwork. Place it on a matte warm-ivory architectural plinth against an unbroken charcoal studio surface. Strong tasteful directional studio light, delicate material reflections, precise folds, tactile photorealistic rendering and balanced negative space. A sophisticated physical object, no floating blobs, no blue, no text, no watermark. Landscape 3:2.",
+      "source_file": "exec-df842a94-0cdb-446e-8b9e-5f3dc3ee260f.png",
+      "provider": "Built-in image generator",
+      "status": "completed",
+      "prompt": "Use case: stylized-concept. Asset type: premium recruitment website brand sculpture, landscape 3:2, high resolution. Create an exceptionally art-directed abstract brand sculpture photograph for a premium Dubai recruitment website. One continuous wide folded ribbon in lacquered fuchsia pink and deep magenta, forming an ascending open arch with a triangular negative space. It is an abstract sculpture, not a letter, logo or replacement for supplied brand artwork. Place it on a matte warm-ivory architectural plinth against an unbroken charcoal studio surface. Strong tasteful directional studio light, delicate material reflections, precise folds, tactile photorealistic rendering and balanced negative space. A sophisticated physical object, no floating blobs, no blue, no text, no watermark. Landscape 3:2.",
+      "output": "public/images/generated/brand-v2.webp"
     }
   ]
 }

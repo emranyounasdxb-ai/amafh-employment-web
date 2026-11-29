@@ -47,7 +47,7 @@ export default function BrandKit() {
             ["pink", "Brand pink", "#F633A3"],
             ["magenta", "Action magenta", "#A20B70"],
             ["ink", "Ink", "#202020"],
-            ["paper", "Paper", "#F8F7F5"],
+            ["paper", "Paper", "#FAF9F6"],
           ].map(([c, label, hex]) => (
             <div key={c}>
               <span className={`swatch swatch-${c}`} />
@@ -60,9 +60,9 @@ export default function BrandKit() {
       <section className="editorial-split">
         <div>
           <h2>
-            Manrope.
+            Sora headings.
             <br />
-            Our website typeface.
+            Manrope text.
           </h2>
           <p className="lede">Your next role starts here.</p>
         </div>
@@ -72,8 +72,8 @@ export default function BrandKit() {
             surfaces and white lettering on dark surfaces.
           </p>
           <p>
-            Pink comes from the logo. The website uses a deeper magenta for buttons and focus
-            states. It keeps text readable on these controls.
+            Use Sora for headings and Manrope for body text. Pink comes from the logo. Main buttons
+            pair brand pink with dark text. Deeper magenta highlights links and keyboard focus.
           </p>
           <Link href="/jobs" className="button">
             Find jobs

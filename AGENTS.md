@@ -23,6 +23,15 @@ empty states until administrators publish real content.
 
 Check desktop and mobile layouts, keyboard focus, forms, links, and reduced motion.
 
+Use Sora for headings and Manrope for body text. Keep long pages in clearly spaced
+sections with readable line lengths and aligned columns. Pointer clicks should not
+create focus outline boxes; retain a clear indicator for keyboard navigation.
+
+Generated people photos must depict South Asian, Filipino or African professionals
+in contemporary workwear. The owner does not want Arab people or Emirati national
+dress in these images. Apply this to background figures too. Use distinct relevant
+images within each page. Never fall back to the same generic recruitment photo.
+
 ## Content writing
 
 Before writing, rewriting, editing or reviewing any project content, read

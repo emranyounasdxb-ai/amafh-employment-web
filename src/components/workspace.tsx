@@ -3,16 +3,19 @@ import Link from "next/link";
 import { currentUser } from "@/lib/access";
 import { scene } from "@/lib/imagery";
 import { SignOut } from "./auth-form";
+import { WorkspaceNav } from "./workspace-nav";
 export async function Workspace({
   title,
   intro,
   children,
   team = false,
+  image = "candidate",
 }: {
   title: string;
   intro: string;
   children: React.ReactNode;
   team?: boolean;
+  image?: "candidate" | "employer";
 }) {
   const user = team ? await currentUser() : null;
   return (
@@ -25,31 +28,14 @@ export async function Workspace({
         <SignOut />
         <div className="workspace-photo">
           <Image
-            src={scene(team ? "team" : "candidate").src}
-            alt={scene(team ? "team" : "candidate").alt}
+            src={scene(team ? "team" : image).src}
+            alt={scene(team ? "team" : image).alt}
             fill
             sizes="(max-width: 760px) 100vw, 22vw"
           />
         </div>
       </div>
-      <nav aria-label="Workspace navigation" className="workspace-nav">
-        {team ? (
-          <>
-            <Link href="/team">Recruitment desk</Link>
-            <Link href="/team/applications">Applications</Link>
-            <Link href="/team/candidates">Candidates</Link>
-            <Link href="/team/jobs/new">Create vacancy</Link>
-            <Link href="/team/policies">Policy pages</Link>
-            {user?.role === "admin" && <Link href="/team/settings">Administration</Link>}
-          </>
-        ) : (
-          <>
-            <Link href="/dashboard">Candidate dashboard</Link>
-            <Link href="/employer">Employer workspace</Link>
-          </>
-        )}
-        <Link href="/jobs">Public vacancies</Link>
-      </nav>
+      <WorkspaceNav team={team} admin={user?.role === "admin"} />
       {children}
     </div>
   );

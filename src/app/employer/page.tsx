@@ -24,6 +24,7 @@ export default async function Employer() {
   return (
     <Workspace
       title="Your company’s hiring requests."
+      image="employer"
       intro="Send role requirements and check their progress. AMAFH prepares the vacancies and reviews applications."
     >
       {!company ? (

@@ -68,7 +68,7 @@ export default async function PolicyLibrary() {
         sections={[
           {
             title: "Clear information. One place to find it.",
-            image: "responsibility",
+            image: "documents",
             paragraphs: [
               "The library groups policy pages by topic. Open a category to see the pages that have been approved for publication. Policies are presented as website pages so they can be read on a phone or a larger screen.",
               "A title in the library does not prove that AMAFH holds a certification. Any accreditation or certificate needs its own supporting evidence. Draft pages remain within the team preview until their content has been checked and approved.",

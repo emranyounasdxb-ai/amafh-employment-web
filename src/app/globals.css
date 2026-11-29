@@ -2,8 +2,9 @@
  * experience.css. Earlier portal styles remain in the legacy cascade layer. */
 @import "tailwindcss" source(none);
 @import "./tokens.css";
-@import "./base.css";
+@import "./base.css" layer(base);
 @import "./experience.css";
+@import "./reading.css";
 @source "./";
 @source "../components";
 @theme inline {

@@ -30,6 +30,17 @@ select {
 a {
   color: inherit;
   text-underline-offset: 0.25em;
+  text-decoration-line: underline;
+}
+main ul,
+main ol {
+  padding-inline-start: var(--space-lg);
+}
+main ul {
+  list-style-type: disc;
+}
+main ol {
+  list-style-type: decimal;
 }
 img {
   max-width: 100%;
@@ -47,7 +58,9 @@ h3 {
   text-wrap: balance;
   overflow-wrap: break-word;
   min-width: 0;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 p {
   text-wrap: pretty;
@@ -55,6 +68,9 @@ p {
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 4px;
+}
+html[data-input-method="pointer"] :focus {
+  outline: none;
 }
 ::selection {
   background: var(--color-paper-3);

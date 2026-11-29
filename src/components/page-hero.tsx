@@ -75,7 +75,7 @@ export function PageHero({
             sizes="(max-width: 760px) 100vw, 40vw"
             priority
           />
-          <div className="page-art-cross" aria-hidden="true" />
+          <span className="brand-mark page-art-mark" aria-hidden="true" />
           <span className="page-art-note">People make the difference.</span>
         </div>
       )}

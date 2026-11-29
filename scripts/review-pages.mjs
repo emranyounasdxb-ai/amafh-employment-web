@@ -74,10 +74,11 @@ try {
       const repeatedImages = editorialImages.filter((src, i) => editorialImages.indexOf(src) !== i);
       const missingListCues = [...main.querySelectorAll(".prose li")]
         .filter((element) => {
-          const before = getComputedStyle(element, "::before").content;
+          const before = getComputedStyle(element, "::before");
           return (
             getComputedStyle(element).listStyleType === "none" &&
-            ["none", "normal", '""'].includes(before)
+            ["none", "normal", '""'].includes(before.content) &&
+            before.backgroundImage === "none"
           );
         })
         .map((element) => element.textContent.trim());

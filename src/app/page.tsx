@@ -35,7 +35,7 @@ export default async function Home() {
               {["Dubai", "Abu Dhabi", "Sharjah", "Across the UAE"].map((place) => (
                 <span key={place}>
                   {place}
-                  <span className="ribbon-cross">✳</span>
+                  <span className="brand-mark ribbon-mark" aria-hidden="true" />
                 </span>
               ))}
             </span>
@@ -128,7 +128,7 @@ export default async function Home() {
                 <div className="graphic-ring" />
                 <div className="graphic-ring ring-two" />
                 <Briefcase size={52} weight="light" />
-                <span className="graphic-spark">+</span>
+                <span className="brand-mark graphic-mark" aria-hidden="true" />
               </div>
               <div>
                 <h3>Your next opportunity starts with a profile.</h3>
@@ -336,7 +336,7 @@ export default async function Home() {
             fill
             sizes="(max-width: 760px) 100vw, 50vw"
           />
-          <span className="image-cross" aria-hidden="true" />
+          <span className="brand-mark image-brand-mark" aria-hidden="true" />
           <span className="employer-image-caption">
             A new hire.
             <br />A new possibility.
@@ -370,7 +370,7 @@ export default async function Home() {
               <summary>
                 <span className="faq-number">0{index + 1}</span>
                 {question}
-                <span className="faq-plus" aria-hidden="true" />
+                <span className="brand-mark disclosure-mark" aria-hidden="true" />
               </summary>
               <p>{answer}</p>
             </details>

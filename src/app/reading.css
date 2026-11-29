@@ -166,12 +166,13 @@ html[data-input-method="pointer"] .skip-link {
   margin: 0;
 }
 .prose .service-points > li::before {
-  content: "+";
-  color: var(--color-accent);
-  font-weight: 600;
+  content: "";
   position: absolute;
   left: 0;
-  top: 0;
+  top: calc((1lh - 16px) / 2);
+  width: 16px;
+  height: 16px;
+  background: var(--brand-mark-image) center / contain no-repeat;
 }
 .service-actions {
   display: flex;

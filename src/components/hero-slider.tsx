@@ -90,7 +90,7 @@ export function HeroSlider({ children }: { children: ReactNode }) {
       >
         <div className="hero-copy" key={`copy-${active}`} aria-live={running ? "off" : "polite"}>
           <p className="hero-context">
-            <span className="little-cross" aria-hidden="true" />
+            <span className="brand-mark hero-context-mark" aria-hidden="true" />
             People. Work. Possibility.
           </p>
           <h1>

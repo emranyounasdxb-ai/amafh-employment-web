@@ -64,7 +64,7 @@ export function PageQuestions({
           <details key={question}>
             <summary>
               {question}
-              <span className="faq-plus" aria-hidden="true" />
+              <span className="brand-mark disclosure-mark" aria-hidden="true" />
             </summary>
             <p>{answer}</p>
           </details>

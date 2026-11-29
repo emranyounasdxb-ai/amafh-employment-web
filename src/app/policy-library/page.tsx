@@ -37,7 +37,7 @@ export default async function PolicyLibrary() {
           <details key={category}>
             <summary>
               <h2>{category}</h2>
-              <span aria-hidden="true" className="accordion-symbol" />
+              <span aria-hidden="true" className="brand-mark disclosure-mark" />
             </summary>
             <div className="policy-grid">
               {pages

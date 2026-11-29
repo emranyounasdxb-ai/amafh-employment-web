@@ -52,6 +52,7 @@
   --color-heading-end: #666;
   --font-body: var(--font-manrope), sans-serif;
   --font-display: var(--font-sora), sans-serif;
+  --brand-mark-image: url("/brand/mark-web.png");
   --radius-card: 0.75rem;
   --radius-input: 0.375rem;
   --radius-pill: 9999px;

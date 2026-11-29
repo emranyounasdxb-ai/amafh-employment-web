@@ -9,10 +9,16 @@ if (
   database.pathname !== "/amafh_portal"
 )
   throw new Error("Development requires the dedicated local AMAFH database.");
+const preview = process.argv.includes("--preview");
 const server = spawn(
   process.execPath,
-  ["node_modules/next/dist/bin/next", "dev", "--hostname", "127.0.0.1"],
-  { stdio: "inherit", env: process.env },
+  preview ? ["app.cjs"] : ["node_modules/next/dist/bin/next", "dev", "--hostname", "127.0.0.1"],
+  {
+    stdio: "inherit",
+    env: preview
+      ? { ...process.env, HOSTNAME: "127.0.0.1", PORT: "3000", NODE_ENV: "production" }
+      : process.env,
+  },
 );
 let worker;
 let stopping = false;

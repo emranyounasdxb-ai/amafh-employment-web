@@ -20,6 +20,9 @@ Open [the website](http://localhost:3000),
 [the local inbox](http://127.0.0.1:58025). The development command processes queued
 local emails every 30 seconds. These messages go to Mailpit, not real recipients.
 
+For a stable local review without development reloads, run `npm run build`, then
+`npm run preview`. This uses the same local database and email inbox.
+
 For a fresh checkout, use these steps after installing the required Node runtime:
 
 ```powershell

@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Local and production environment files
+.env
+.env.*
+!.env.example
+
+# Credentials and private keys
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Generated output and caches
+dist/
+build/
+.next/
+out/
+.cache/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Runtime logs
+logs/
+*.log
+*.pid
+
+# Local tooling and operating system files
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo

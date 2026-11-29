@@ -26,7 +26,10 @@ export function PageSections({ sections }: { sections: ContentSection[] }) {
               {section.points && (
                 <ul>
                   {section.points.map((point) => (
-                    <li key={point}>{point}</li>
+                    <li key={point}>
+                      <span className="brand-mark brand-list-mark" aria-hidden="true" />
+                      {point}
+                    </li>
                   ))}
                 </ul>
               )}

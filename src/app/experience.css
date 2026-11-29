@@ -176,14 +176,59 @@
   margin-bottom: var(--space-32);
 }
 .brand-mark {
+  --brand-float-height: 2px;
+  --brand-float-tilt: 2deg;
+  --brand-hover-travel: 2px;
   width: 24px;
   height: 24px;
+  position: relative;
   display: inline-block;
   flex-shrink: 0;
-  background-image: var(--brand-mark-image);
-  background-position: center;
-  background-size: contain;
-  background-repeat: no-repeat;
+  transform: translate3d(0, calc(var(--brand-scroll-y, 0px) + var(--brand-hover-y, 0px)), 0)
+    rotate(calc(var(--brand-hover-angle, 0deg) + var(--brand-open-angle, 0deg)))
+    scale(var(--brand-hover-scale, 1));
+  transition: transform var(--dur-long) var(--ease-out);
+}
+.brand-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--brand-mark-image) center / contain no-repeat;
+  animation: brand-float 8s var(--ease-out) var(--brand-phase, 0s) infinite;
+  animation-play-state: paused;
+}
+[data-brand-motion="ready"] .brand-mark[data-brand-visible="true"]::before {
+  animation-play-state: running;
+}
+.brand-list-mark {
+  position: absolute;
+  left: 0;
+  top: calc((1lh - 16px) / 2);
+  width: 16px;
+  height: 16px;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .brand-mark:hover,
+  :is(.page-hero-art, .employer-feature-image, .hero-context, .ribbon-set > span, summary, li):hover
+    > .brand-mark {
+    --brand-hover-y: calc(-1 * var(--brand-hover-travel));
+    --brand-hover-angle: 6deg;
+    --brand-hover-scale: 1.05;
+  }
+}
+summary:focus-visible > .brand-mark {
+  --brand-hover-y: -2px;
+  --brand-hover-angle: 4deg;
+}
+@keyframes brand-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(calc(-1 * var(--brand-float-tilt)));
+  }
+  50% {
+    transform: translate3d(0, calc(-1 * var(--brand-float-height)), 0)
+      rotate(var(--brand-float-tilt));
+  }
 }
 .hero-copy h1 {
   font-size: var(--text-7xl);
@@ -1127,6 +1172,9 @@
   font-weight: 600;
 }
 .image-brand-mark {
+  --brand-float-height: 8px;
+  --brand-float-tilt: 3deg;
+  --brand-hover-travel: 4px;
   position: absolute;
   top: -16px;
   right: 32px;
@@ -1172,7 +1220,7 @@
   transition: transform var(--dur-long) var(--ease-out);
 }
 details[open] > summary .disclosure-mark {
-  transform: rotate(-12deg);
+  --brand-open-angle: -12deg;
 }
 .home-experience .faq-section details p {
   font-size: var(--text-sm);
@@ -1456,6 +1504,9 @@ details[open] > summary .disclosure-mark {
   border-radius: inherit;
 }
 .page-art-mark {
+  --brand-float-height: 8px;
+  --brand-float-tilt: 3deg;
+  --brand-hover-travel: 4px;
   position: absolute;
   width: 72px;
   height: 72px;
@@ -1855,15 +1906,6 @@ details[open] > summary .disclosure-mark {
   position: relative;
   padding-left: var(--space-lg);
   font-size: var(--text-sm);
-}
-.content-story-copy li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: calc((1lh - 16px) / 2);
-  width: 16px;
-  height: 16px;
-  background: var(--brand-mark-image) center / contain no-repeat;
 }
 .page-questions {
   display: grid;
@@ -2618,6 +2660,10 @@ details[open] > summary .disclosure-mark {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .brand-mark,
+  .brand-mark::before {
+    transform: none;
+  }
   [data-motion="ready"] [data-reveal]:not([data-revealed]),
   [data-reveal] {
     opacity: 1;

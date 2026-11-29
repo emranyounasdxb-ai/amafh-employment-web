@@ -165,15 +165,6 @@ html[data-input-method="pointer"] .skip-link {
   padding-left: var(--space-lg);
   margin: 0;
 }
-.prose .service-points > li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: calc((1lh - 16px) / 2);
-  width: 16px;
-  height: 16px;
-  background: var(--brand-mark-image) center / contain no-repeat;
-}
 .service-actions {
   display: flex;
   flex-wrap: wrap;

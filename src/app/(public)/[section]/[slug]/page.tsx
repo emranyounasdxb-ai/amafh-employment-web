@@ -52,7 +52,10 @@ export default async function Detail({
           {"details" in item && (
             <ul className="service-points">
               {item.details.map((d) => (
-                <li key={d}>{d}</li>
+                <li key={d}>
+                  <span className="brand-mark brand-list-mark" aria-hidden="true" />
+                  {d}
+                </li>
               ))}
             </ul>
           )}

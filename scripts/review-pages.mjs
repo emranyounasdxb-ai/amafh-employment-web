@@ -78,7 +78,8 @@ try {
           return (
             getComputedStyle(element).listStyleType === "none" &&
             ["none", "normal", '""'].includes(before.content) &&
-            before.backgroundImage === "none"
+            before.backgroundImage === "none" &&
+            !element.querySelector(":scope > .brand-mark")
           );
         })
         .map((element) => element.textContent.trim());

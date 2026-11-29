@@ -37,6 +37,98 @@ export function MotionExperience() {
     };
   }, []);
   useEffect(() => {
+    const root = document.documentElement;
+    const scope = document.querySelector("main");
+    if (!scope) return;
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const marks = new Set<HTMLElement>();
+    const visible = new Set<HTMLElement>();
+    let frame = 0;
+    let phase = 0;
+    function update() {
+      frame = 0;
+      if (preference.matches || document.hidden) return;
+      const positions = [...visible].map((element) => {
+        const rect = element.parentElement!.getBoundingClientRect();
+        const large = element.matches(".page-art-mark, .image-brand-mark");
+        const limit = large ? 12 : 2;
+        const offset = (rect.top + rect.height / 2 - innerHeight / 2) * (large ? -0.035 : -0.008);
+        return { element, offset: Math.max(-limit, Math.min(limit, offset)) };
+      });
+      for (const { element, offset } of positions) {
+        element.style.setProperty("--brand-scroll-y", `${offset.toFixed(2)}px`);
+      }
+    }
+    function schedule() {
+      if (!frame && !preference.matches && !document.hidden) frame = requestAnimationFrame(update);
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const element = entry.target as HTMLElement;
+          element.dataset.brandVisible = String(entry.isIntersecting);
+          if (entry.isIntersecting) visible.add(element);
+          else visible.delete(element);
+        }
+        schedule();
+      },
+      { rootMargin: "32px" },
+    );
+    function collect() {
+      for (const element of marks) {
+        if (element.isConnected) continue;
+        observer.unobserve(element);
+        marks.delete(element);
+        visible.delete(element);
+      }
+      scope!.querySelectorAll<HTMLElement>(".brand-mark").forEach((element) => {
+        if (marks.has(element)) return;
+        element.style.setProperty("--brand-phase", `${-(phase++ % 8)}s`);
+        marks.add(element);
+        observer.observe(element);
+      });
+    }
+    function sync() {
+      root.dataset.brandMotion = preference.matches
+        ? "reduced"
+        : document.hidden
+          ? "paused"
+          : "ready";
+      if (preference.matches || document.hidden) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        if (preference.matches) {
+          marks.forEach((element) => {
+            element.style.removeProperty("--brand-scroll-y");
+          });
+        }
+      } else schedule();
+    }
+    const mutations = new MutationObserver(collect);
+    collect();
+    sync();
+    mutations.observe(scope, { childList: true, subtree: true });
+    preference.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      observer.disconnect();
+      mutations.disconnect();
+      cancelAnimationFrame(frame);
+      preference.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      for (const element of marks) {
+        element.style.removeProperty("--brand-scroll-y");
+        element.style.removeProperty("--brand-phase");
+        delete element.dataset.brandVisible;
+      }
+      delete root.dataset.brandMotion;
+    };
+  }, []);
+  useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const root = document.documentElement;
     root.dataset.route = pathname;

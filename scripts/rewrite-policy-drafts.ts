@@ -12,7 +12,7 @@ for (const [category, title] of policyCatalogue) {
   const body = draftPolicyBody(title, policyCategories[category]);
   const [result] = await db
     .update(policyPage)
-    .set({ body, summary: body.split("\n\n")[0].slice(0, 155), version: "Draft 2" })
+    .set({ body, summary: body.split("\n\n")[0].slice(0, 155), version: "Draft 3" })
     .where(and(eq(policyPage.slug, policySlug(title)), eq(policyPage.status, "draft")));
   changed += result.affectedRows;
 }

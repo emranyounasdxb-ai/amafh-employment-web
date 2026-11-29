@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import { rm } from "node:fs/promises";
 import { loadEnvFile } from "node:process";
 import { promisify } from "node:util";
-import { type BrowserContext, expect, type Page, test } from "@playwright/test";
+import { type BrowserContext, expect, type Locator, type Page, test } from "@playwright/test";
 import { and, eq, inArray, like, or } from "drizzle-orm";
 
 loadEnvFile(".env");
@@ -15,6 +15,10 @@ if (url.hostname !== "127.0.0.1" || url.port !== "57332" || url.pathname !== "/a
 const tag = `e2e-${Date.now()}`;
 const password = `${crypto.randomUUID()}Aa9!`;
 const emails = [`${tag}-candidate@example.test`, `${tag}-employer@example.test`];
+async function choose(control: Locator, value: string) {
+  await control.click();
+  await control.page().locator(`[role="option"][data-value="${value}"]`).click();
+}
 async function register(context: BrowserContext, index: number) {
   const response = await context.request.post("/api/auth/sign-up/email", {
     headers: { origin: "http://localhost:3000" },
@@ -106,7 +110,7 @@ test("employer approval, team publication, private CV and candidate tracking", a
     const employer = await register(employerContext, 1);
     const admin = await adminContext.newPage();
     await candidate.getByLabel("Phone number").fill("+971500000000");
-    await candidate.getByLabel("Preferred emirate").selectOption("Dubai");
+    await choose(candidate.getByLabel("Preferred emirate"), "Dubai");
     await candidate.getByLabel("Professional headline").fill("Test software applicant");
     await candidate
       .getByLabel("About your experience")
@@ -133,7 +137,7 @@ test("employer approval, team publication, private CV and candidate tracking", a
     await employer.getByLabel("Company name").fill(`${tag} Company`);
     await employer.getByLabel("Business phone").fill("+971500000001");
     await employer.getByLabel("Industry", { exact: true }).fill("Technology");
-    await employer.getByLabel("Emirate", { exact: true }).selectOption("Dubai");
+    await choose(employer.getByLabel("Emirate", { exact: true }), "Dubai");
     await employer
       .getByLabel("Tell us about your business")
       .fill("Company fixture created only for automated portal acceptance testing.");
@@ -145,13 +149,13 @@ test("employer approval, team publication, private CV and candidate tracking", a
       .locator("details")
       .filter({ has: admin.locator("summary", { hasText: `${tag} Company` }) });
     await review.locator("summary").click();
-    await review.getByLabel("Review decision").selectOption("approved");
+    await choose(review.getByLabel("Review decision"), "approved");
     await review.getByRole("button", { name: "Save company review" }).click();
     await expect(review.getByRole("status")).toContainText("Company approved");
     await employer.reload();
     await employer.getByLabel("Role title").fill(`${tag} QA specialist`);
-    await employer.getByLabel("Job location").selectOption("Dubai");
-    await employer.getByLabel("Job category").selectOption("Technology");
+    await choose(employer.getByLabel("Job location"), "Dubai");
+    await choose(employer.getByLabel("Job category"), "Technology");
     await employer
       .getByLabel("Responsibilities, requirements and salary details")
       .fill(
@@ -162,8 +166,8 @@ test("employer approval, team publication, private CV and candidate tracking", a
     await admin.goto("/team");
     const requestRow = admin.locator("article").filter({ hasText: `${tag} QA specialist` });
     await requestRow.getByRole("link", { name: "Prepare vacancy" }).click();
-    await admin.getByLabel("Employment type").selectOption("FULL_TIME");
-    await admin.getByLabel("Workplace", { exact: true }).selectOption("On site");
+    await choose(admin.getByLabel("Employment type"), "FULL_TIME");
+    await choose(admin.getByLabel("Workplace", { exact: true }), "On site");
     await admin
       .getByLabel("Required skills and qualifications")
       .fill("Test fixture skills for software quality assurance. No real applicants.");
@@ -187,7 +191,7 @@ test("employer approval, team publication, private CV and candidate tracking", a
       .locator("article")
       .filter({ hasText: j.title })
       .filter({ has: admin.getByRole("button", { name: "Update vacancy" }) });
-    await vacancy.getByLabel("Publication action").selectOption("published");
+    await choose(vacancy.getByLabel("Publication action"), "published");
     await vacancy.getByRole("button", { name: "Update vacancy" }).click();
     await expect(vacancy.getByRole("status")).toContainText("Vacancy published");
     const [candidateRecord] = await db.select().from(s.user).where(eq(s.user.email, emails[0]));
@@ -226,7 +230,7 @@ test("employer approval, team publication, private CV and candidate tracking", a
     expect((await adminContext.request.get(fileUrl!)).status()).toBe(200);
     await admin.goto("/team");
     await admin.getByRole("link").filter({ hasText: "Test Candidate" }).click();
-    await admin.getByLabel("Application stage").selectOption("shortlisted");
+    await choose(admin.getByLabel("Application stage"), "shortlisted");
     await admin
       .getByLabel("Update visible to candidate")
       .fill("Test: Your application has moved to the shortlist.");
@@ -255,7 +259,7 @@ test("employer approval, team publication, private CV and candidate tracking", a
       .locator("article")
       .filter({ hasText: j.title })
       .filter({ has: admin.getByRole("button", { name: "Update vacancy" }) });
-    await closing.getByLabel("Publication action").selectOption("closed");
+    await choose(closing.getByLabel("Publication action"), "closed");
     await closing.getByRole("button", { name: "Update vacancy" }).click();
     await expect(closing.getByRole("status")).toContainText("Vacancy closed");
     await candidate.goto(`/jobs/${j.slug}`);
@@ -263,7 +267,7 @@ test("employer approval, team publication, private CV and candidate tracking", a
     await expect(candidate.getByRole("button", { name: "Apply for this role" })).toHaveCount(0);
     await admin.goto("/team/settings");
     await admin.getByLabel("Verified team email").fill(emails[0]);
-    await admin.getByLabel("Team role").selectOption("recruiter");
+    await choose(admin.getByLabel("Team role"), "recruiter");
     await admin.getByRole("button", { name: "Update team access" }).click();
     await expect(admin.getByText("Team role updated.", { exact: false })).toBeVisible();
     expect((await candidateContext.request.get(fileUrl!)).status()).toBe(401);

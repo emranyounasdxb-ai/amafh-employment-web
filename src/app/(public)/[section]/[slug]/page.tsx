@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHero } from "@/components/page-hero";
+import { PageQuestions, PageSections } from "@/components/page-sections";
 import { industries, services } from "@/lib/content";
+import { detailDepth } from "@/lib/page-depth";
 
 async function content(params: Promise<{ section: string; slug: string }>) {
   const { section, slug } = await params;
@@ -33,19 +36,14 @@ export default async function Detail({
 }) {
   const { item, section } = await content(params);
   return (
-    <article className="page container">
-      <Link href={`/${section}`} className="text-link">
-        Back to {section}
-      </Link>
-      <div className="page-intro detail-intro">
-        <h1>
-          {item.title}
-          <br />
-          in the UAE.
-        </h1>
-        <p>{item.intro}</p>
-      </div>
-      <div className="editorial-split">
+    <article className="page container public-page public-detail">
+      <PageHero
+        title={`${item.title} in the UAE.`}
+        description={item.intro}
+        section={item.slug}
+        back={section}
+      />
+      <div className="editorial-split" data-reveal="up">
         <h2>{item.heading}</h2>
         <div className="prose">
           <p>{item.body}</p>
@@ -66,6 +64,15 @@ export default async function Detail({
           </p>
         </div>
       </div>
+      {detailDepth[item.slug] && (
+        <>
+          <PageSections sections={detailDepth[item.slug].sections} />
+          <PageQuestions
+            questions={detailDepth[item.slug].questions}
+            image={item.slug === "construction" ? "safety" : "contact"}
+          />
+        </>
+      )}
       <div className="notice">
         <strong>Looking for a job?</strong>
         <p>

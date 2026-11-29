@@ -1,5 +1,6 @@
 import { MagnifyingGlass, MapPin } from "@phosphor-icons/react/dist/ssr";
 import { emirates } from "@/lib/catalogue";
+import { ThemedSelect } from "./themed-select";
 export function Search({ q = "", emirate = "" }: { q?: string; emirate?: string }) {
   return (
     <form action="/jobs" className="job-search" aria-label="Search vacancies">
@@ -18,14 +19,17 @@ export function Search({ q = "", emirate = "" }: { q?: string; emirate?: string 
       </div>
       <div className="search-field">
         <MapPin size={24} aria-hidden="true" />
-        <label>
+        <label htmlFor="search-location">
           Where would you like to work?
-          <select name="emirate" defaultValue={emirate}>
-            <option value="">All UAE locations</option>
-            {emirates.map((e) => (
-              <option key={e}>{e}</option>
-            ))}
-          </select>
+          <ThemedSelect
+            key={emirate}
+            id="search-location"
+            name="emirate"
+            label="Where would you like to work?"
+            defaultValue={emirate}
+            placeholder="All UAE locations"
+            options={emirates.map((e) => ({ value: e, label: e }))}
+          />
         </label>
       </div>
       <button className="button" type="submit">

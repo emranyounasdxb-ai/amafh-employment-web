@@ -28,6 +28,20 @@ services:
     environment:
       MP_DATABASE: /data/mailpit.db
       MP_MAX_MESSAGES: 500
+  scanner:
+    image: clamav/clamav@sha256:12177441d1b40cef3c47b44c4090d59d4babc4c67bedd5af0fa315e603aa6dd8
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:53310:3310"
+    volumes:
+      - scanner:/var/lib/clamav
+    healthcheck:
+      test: ["CMD", "clamdcheck.sh"]
+      interval: 15s
+      timeout: 10s
+      retries: 24
+      start_period: 90s
 volumes:
   database:
   mailpit:
+  scanner:

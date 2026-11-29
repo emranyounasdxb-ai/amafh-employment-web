@@ -1,5 +1,7 @@
 import { eq } from "drizzle-orm";
 import Link from "next/link";
+import { PageHero } from "@/components/page-hero";
+import { PageSections } from "@/components/page-sections";
 import { db } from "@/db";
 import { policyPage } from "@/db/schema";
 import { currentUser, isStaff } from "@/lib/access";
@@ -18,11 +20,12 @@ export default async function PolicyLibrary() {
     .from(policyPage)
     .where(preview ? undefined : eq(policyPage.status, "published"));
   return (
-    <div className="page container">
-      <div className="policy-intro">
-        <h1>Policy library</h1>
-        <p>Open a section to find published AMAFH policies and company information.</p>
-      </div>
+    <div className="page container public-page policy-library-page">
+      <PageHero
+        title="Policy library"
+        description="Read our published policies and company information. Each page explains a specific topic, with its own version and review details."
+        section="policy-library"
+      />
       {preview && (
         <p className="notice">
           Team preview: draft pages are visible to you. Public visitors only see approved, published
@@ -61,6 +64,26 @@ export default async function PolicyLibrary() {
           </details>
         ))}
       </div>
+      <PageSections
+        sections={[
+          {
+            title: "Clear information. One place to find it.",
+            image: "responsibility",
+            paragraphs: [
+              "The library groups policy pages by topic. Open a category to see the pages that have been approved for publication. Policies are presented as website pages so they can be read on a phone or a larger screen.",
+              "A title in the library does not prove that AMAFH holds a certification. Any accreditation or certificate needs its own supporting evidence. Draft pages remain within the team preview until their content has been checked and approved.",
+            ],
+          },
+          {
+            title: "Looking for information about your account?",
+            image: "privacy",
+            paragraphs: [
+              "The Privacy Policy describes how the portal handles account details, CVs and recruitment records. The Cookies Policy explains the essential cookies used for sign in and security. Website terms cover candidate and employer use of the portal.",
+              "If a published page does not answer your question, contact AMAFH using the details on the contact page. Identify the policy and the point you would like the team to explain. Avoid sending private documents with a general policy enquiry.",
+            ],
+          },
+        ]}
+      />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useId, useRef } from "react";
 import type { FormState } from "@/app/actions";
+import { ThemedSelect } from "./themed-select";
 export function ActionForm({
   action,
   children,
@@ -124,26 +125,29 @@ export function SelectField({
   defaultValue?: string;
   required?: boolean;
 }) {
+  const id = useId();
   return (
-    <label className="field">
+    <label className="field" htmlFor={id}>
       {label}
-      <select aria-label={label} name={name} defaultValue={defaultValue} required={required}>
-        <option value="">Choose an option</option>
-        {options.map((o) =>
-          typeof o === "string" ? (
-            <option value={o} key={o}>
-              {o
-                .replaceAll("_", " ")
-                .toLowerCase()
-                .replace(/^./, (c) => c.toUpperCase())}
-            </option>
-          ) : (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ),
+      <ThemedSelect
+        key={defaultValue}
+        id={id}
+        label={label}
+        name={name}
+        defaultValue={defaultValue}
+        required={required}
+        options={options.map((o) =>
+          typeof o === "string"
+            ? {
+                value: o,
+                label: o
+                  .replaceAll("_", " ")
+                  .toLowerCase()
+                  .replace(/^./, (c) => c.toUpperCase()),
+              }
+            : o,
         )}
-      </select>
+      />
     </label>
   );
 }

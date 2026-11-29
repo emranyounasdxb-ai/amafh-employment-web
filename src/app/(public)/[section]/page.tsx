@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHero } from "@/components/page-hero";
+import { PageQuestions, PageSections } from "@/components/page-sections";
 import { faq, industries, services } from "@/lib/content";
+import { scene } from "@/lib/imagery";
+import { overviewDepth } from "@/lib/page-depth";
 
 // Owner's writing guide: docs/human-content-writing-instructions.md.
 const pages: Record<string, { title: string; seo: string; description: string }> = {
@@ -72,17 +77,27 @@ export default async function PublicPage({ params }: { params: Promise<{ section
   const page = pages[section];
   if (!page) notFound();
   return (
-    <div className="page container">
-      <div className="page-intro">
-        <h1>{page.title}</h1>
-        <p>{page.description}</p>
-      </div>
+    <div className={`page container public-page public-${section}`}>
+      <PageHero title={page.title} description={page.description} section={section} />
       {section === "services" && (
         <>
           <div className="service-index">
             {services.map((s, i) => (
-              <Link className="service-row" href={`/services/${s.slug}`} key={s.slug}>
+              <Link
+                className="service-row"
+                href={`/services/${s.slug}`}
+                key={s.slug}
+                data-reveal="up"
+              >
                 <span className="service-number">{String(i + 1).padStart(2, "0")}</span>
+                <span className="service-row-photo">
+                  <Image
+                    src={scene(s.slug).src}
+                    alt={scene(s.slug).alt}
+                    fill
+                    sizes="(max-width: 760px) 30vw, 140px"
+                  />
+                </span>
                 <h2>{s.title}</h2>
                 <p>{s.intro}</p>
                 <span className="text-link">View service</span>
@@ -97,7 +112,15 @@ export default async function PublicPage({ params }: { params: Promise<{ section
       {section === "industries" && (
         <div className="industry-list">
           {industries.map((i) => (
-            <Link href={`/industries/${i.slug}`} key={i.slug}>
+            <Link href={`/industries/${i.slug}`} key={i.slug} data-reveal="up">
+              <div className="industry-index-photo">
+                <Image
+                  src={scene(i.slug).src}
+                  alt={scene(i.slug).alt}
+                  fill
+                  sizes="(max-width: 760px) 100vw, 40vw"
+                />
+              </div>
               <h2>{i.title}</h2>
               <p>{i.intro}</p>
               <span className="text-link">View staffing information</span>
@@ -107,7 +130,7 @@ export default async function PublicPage({ params }: { params: Promise<{ section
       )}
       {section === "about" && (
         <>
-          <div className="editorial-split">
+          <div className="editorial-split" data-reveal="up">
             <h2>
               For the person applying.
               <br />
@@ -328,6 +351,14 @@ export default async function PublicPage({ params }: { params: Promise<{ section
             account or a listing.
           </p>
         </div>
+      )}
+      {overviewDepth[section] && (
+        <>
+          <PageSections sections={overviewDepth[section].sections} />
+          {overviewDepth[section].questions.length > 0 && (
+            <PageQuestions questions={overviewDepth[section].questions} />
+          )}
+        </>
       )}
     </div>
   );

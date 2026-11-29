@@ -8,8 +8,8 @@ The application is local. Production deployment is not configured.
 
 ## Run locally
 
-Use Node.js 26.13.1 LTS and Docker Desktop. This workspace already has an isolated
-database and a local Mailpit inbox. On this computer, start the app with:
+Use Node.js 26.13.1 LTS and Docker Desktop. This workspace has an isolated
+database, a local Mailpit inbox and a ClamAV scanner. On this computer, start the app with:
 
 ```powershell
 .\scripts\dev.ps1
@@ -50,11 +50,24 @@ It is ignored by Git. Do not copy development credentials into production.
 - A policy library with 32 individual drafts and an administrator editor.
 - Privacy and cookie pages, essential cookie preferences and a branded asset kit.
 - A database email queue, bounded worker, retries, delivery view and health endpoint.
+- A three scene hero slideshow with manual controls, touch support and autoplay
+  that pauses for hover, focus, hidden tabs and reduced motion.
+- Animated headings, scroll reveals, restrained image parallax and a browsable
+  industry carousel.
+- Themed, accessible dropdown menus throughout filters and portal forms.
+- Expanded service, industry, company, account and policy content with relevant imagery.
 
 No real jobs, client testimonials, placement figures or certifications are seeded.
 Policy drafts remain private until an administrator approves publication.
 The SVG logo exports contain the original raster artwork. They are not vector
 tracings.
+
+`docs/imagery-plan.json` records the custom Higgsfield image set and the approved
+rendering settings. Only completed generations are recorded as completed. Images
+are illustrative and are not evidence of actual AMAFH staff, clients or projects.
+At this checkpoint, two Higgsfield images are complete. The other 22 planned
+images are waiting for available Higgsfield credits. Some image placements are
+provisional until that set is generated and reviewed.
 
 ## Content
 

@@ -1,0 +1,137 @@
+{
+  "provider": "Higgsfield MCP",
+  "model": "gpt_image_2_6",
+  "quality": "high",
+  "resolution": "2k",
+  "output_format": "webp",
+  "aspect_ratio": "3:2",
+  "purpose": "Illustrative website imagery. Never evidence of actual AMAFH staff, premises, clients, projects or certifications.",
+  "direction": "Premium editorial campaign photograph for AMAFH Employment, a recruitment and staffing business in Dubai. Authentic contemporary UAE work environment. Warm natural daylight, carefully composed medium format photography, natural skin and material texture, correct anatomy, restrained charcoal, warm ivory, sand and a small fuchsia pink brand accent. Candid focused people rather than a posed handshake. Keep important subjects within the central sixty percent for responsive cropping. No readable text, logos, watermark, certificates, invented company claims, neon lighting, plastic skin or science fiction. Each scene should feel specific, observed and professionally art directed. Photograph only, landscape 3:2.",
+  "items": [
+    {
+      "index": 0,
+      "key": "recruitment",
+      "status": "completed",
+      "job_id": "6d5632fa-1fa2-48c1-b8f3-eea05f52b6bb",
+      "scene": "Three professionals discussing a recruitment portfolio in a Dubai business office."
+    },
+    {
+      "index": 1,
+      "key": "construction",
+      "status": "completed",
+      "job_id": "8eeed511-52ad-49a3-998f-0d0b93ae5b75",
+      "scene": "A woman site engineer and a male supervisor reviewing a plan on a safe UAE construction site with proper PPE."
+    },
+    {
+      "index": 2,
+      "key": "employer",
+      "scene": "An Emirati business owner and a South Asian female operations lead planning a growing team in a bright Dubai meeting room. They are leaning over a floor plan and neutral planning cards, a subtle fuchsia notebook on the table, a city skyline out of focus. Wider environmental framing with two people, genuine thoughtful expressions, composed architectural lines and daylight. No handshake."
+    },
+    {
+      "index": 3,
+      "key": "hr",
+      "scene": "A female Middle Eastern HR professional and a Filipino male colleague discussing employee onboarding at a warm contemporary Dubai office. Open unbranded folders, a blank planning board and a small fuchsia desk object. Respectful focused conversation, modest professional clothing, natural facial expressions, side lit editorial composition, no readable private data."
+    },
+    {
+      "index": 4,
+      "key": "portrait",
+      "scene": "An environmental portrait of a confident South Asian woman professional in her early thirties in a contemporary Dubai office, dressed in a modest ivory blouse and charcoal tailored trousers. Relaxed natural posture, looking just past the camera, warm window light, natural textured skin, an architectural office and distant city background. Frame from waist up, substantial breathing room and a subtle fuchsia accent away from her face. No generic grin or influencer pose."
+    },
+    {
+      "index": 5,
+      "key": "payroll",
+      "scene": "A careful payroll administration scene in a Dubai office. A male Filipino finance professional and a female Arab colleague reviewing a calculator, an unbranded laptop angled away from the camera and neatly aligned blank report sheets. Close environmental composition of the real work, both faces partially visible, considered hands, a single fuchsia pen, warm daylight and pale stone desk. No visible salary details or bank credentials."
+    },
+    {
+      "index": 6,
+      "key": "pro",
+      "scene": "A Dubai document coordination consultation at a refined office desk. An Emirati professional in a contemporary charcoal suit and a South Asian woman coordinator reviewing neatly arranged plain folders. A softly blurred UAE city background, a small fuchsia folder tab, natural gestures, warm stone and walnut interior. Documents are blank and unbranded; no passports, official seals, government logos or fabricated approvals."
+    },
+    {
+      "index": 7,
+      "key": "documents",
+      "scene": "An elegant close-up editorial still life of organised work documents at a pale travertine desk: plain ivory folders, a charcoal document wallet, a fuchsia paper tab, a pen and a pair of glasses. A professional person's hand checks the order of the pages. Rich natural material texture, strong architectural daylight and restrained shadows. No readable writing, identity documents, stamps or signatures."
+    },
+    {
+      "index": 8,
+      "key": "security",
+      "scene": "A professional East African male security officer and a South Asian female site coordinator discussing the start of a shift in the airy lobby of a contemporary Dubai commercial building. Simple unbranded charcoal uniforms, practical equipment, visitor desk, calm alert expressions. Daylight, stone architecture and subtle fuchsia detail on a stationary folder. No weapons, police insignia, tactical styling or badges implying an accreditation."
+    },
+    {
+      "index": 9,
+      "key": "facilities",
+      "scene": "A Filipino woman facilities professional and a South Asian male supervisor checking a bright contemporary office common area in Dubai. Professional modest workwear, appropriate gloves for the task, an orderly unbranded cleaning trolley in the background, clean stone surfaces and abundant daylight. Competent respectful teamwork, not a posed advertisement. A small fuchsia label on a blank checklist folder. No chemical brand names or safety claims."
+    },
+    {
+      "index": 10,
+      "key": "logistics",
+      "scene": "A Middle Eastern female logistics coordinator and a South Asian male operations colleague reviewing a tablet safely beside loading operations at a contemporary UAE distribution facility. Correct reflective vests, orderly loading bays and unbranded delivery vehicles softly blurred behind them. Warm early morning light, composed documentary detail, a subtle fuchsia clipboard. No dangerous vehicle positioning, logos or readable shipping records."
+    },
+    {
+      "index": 11,
+      "key": "warehouse",
+      "scene": "A well organised Dubai warehouse with two skilled adult staff discussing inventory at a safe marked pedestrian aisle. Neat pallet racks and neutral unbranded cartons, correct reflective workwear, a handheld scanner and clipboard, natural human scale. Warm skylight, practical believable equipment, architectural perspective and restrained charcoal and sand palette. No people under raised loads, moving machinery, text or logos."
+    },
+    {
+      "index": 12,
+      "key": "safety",
+      "scene": "A practical site safety induction in the UAE. A woman site supervisor explains a plain illustrated safety checklist to two adult workers wearing properly fitted hard hats, reflective vests and safety glasses in a designated sheltered induction area. Safe railings and a distant construction site, calm attentive interaction and realistic PPE. Warm morning light, a subtle fuchsia folder, no certificates or claims of completed AMAFH training."
+    },
+    {
+      "index": 13,
+      "key": "onboarding",
+      "scene": "A first-day workplace introduction at a Dubai office. A female Arab HR coordinator welcomes a South Asian male professional at a shared work table, pointing to a simple unbranded welcome folder and an open laptop with an unreadable neutral screen. Their conversation feels natural and respectful, not a handshake pose. Warm daylight, ivory and charcoal palette, a single fuchsia notebook. Diverse adult colleagues softly out of focus."
+    },
+    {
+      "index": 14,
+      "key": "interview",
+      "scene": "A thoughtful recruitment interview in a contemporary Dubai meeting room. A Filipino woman candidate in modest business clothing talks with a Middle Eastern female recruiter, both listening attentively across a pale stone table. A plain notebook and a glass of water, gentle UAE city view, quiet considered composition. Authentic expression and hand anatomy, warm side light, subtle fuchsia stationery. No scripted smiles, text or brand marks."
+    },
+    {
+      "index": 15,
+      "key": "candidate",
+      "scene": "A South Asian adult job seeker carefully updating a CV on a laptop in a calm bright Dubai coworking lounge. Three-quarter side view with face and hands visible, a notebook, a glass of water and a single fuchsia accent on the desk. Thoughtful focused expression, casual modest professional clothing, sophisticated natural daylight. The laptop screen is angled and unreadable, with no fabricated portal UI or personal data."
+    },
+    {
+      "index": 16,
+      "key": "contact",
+      "scene": "A friendly professional customer support scene in a contemporary Dubai business office. An Arab woman coordinator with a discreet telephone headset listening attentively at a clear desk, with another colleague softly blurred in the background. Natural expression, modest ivory work clothing, warm architectural light, charcoal equipment and a single fuchsia notebook. No exaggerated grin, screens with readable data or brand signage."
+    },
+    {
+      "index": 17,
+      "key": "office",
+      "scene": "Architectural editorial photograph of a contemporary Dubai business reception and meeting area, not a real identified company office. Travertine, walnut, warm ivory walls, a sculptural charcoal chair, a discreet fuchsia cushion and tall windows showing a soft city view. Inviting but believable scale, calm morning daylight, meticulous material texture and carefully composed perspective. No company names, logos or address signage."
+    },
+    {
+      "index": 18,
+      "key": "privacy",
+      "scene": "A refined conceptual editorial still life about private recruitment records. A closed charcoal document case and a small matte fuchsia lock on an ivory architectural shelf, with plain sealed envelopes and subtle window shadows. Tactile materials, real photographic studio quality, precise geometry and generous negative space. No text, badges, code rain, neon cyberpunk graphics, certificates or claims about any security standard."
+    },
+    {
+      "index": 19,
+      "key": "sustainability",
+      "scene": "A quiet contemporary UAE office scene focused on practical environmental care: reusable glass water bottle, a healthy small plant, daylight on warm stone, plain reused paper folders and a single restrained fuchsia notebook. Architectural editorial still life with real material texture and soft shadows. No green certification logos, environmental labels, invented metrics, text or implication of an AMAFH project outcome."
+    },
+    {
+      "index": 20,
+      "key": "responsibility",
+      "scene": "A respectful workplace conversation in Dubai between an East African woman professional, a South Asian man and an Arab woman colleague at a round table. All adults with equal visual prominence, thoughtful engaged expressions, modest contemporary professional clothing and diverse real-life features. Warm ivory and charcoal architecture, a restrained fuchsia detail, natural daylight. No staged corporate high-five, charity event, statistics, badges or social programme claims."
+    },
+    {
+      "index": 21,
+      "key": "technology",
+      "scene": "An editorial still life about a private candidate workspace: a slim unbranded laptop partly closed, a charcoal folder and a sculptural small fuchsia glass object on a warm ivory desk, a soft Dubai city reflection in the window. Clean architectural composition, tactile real surfaces, warm natural light. No readable screen, invented software interface, text, code, circuit pattern or blue neon."
+    },
+    {
+      "index": 22,
+      "key": "team",
+      "scene": "A candid moment between four adult professionals in a contemporary Dubai office, Arab, South Asian, Filipino and East African colleagues discussing work around a standing table. Genuine different expressions, modest refined professional clothes, naturally placed hands, no one looking straight at the camera. Warm architectural daylight, travertine and walnut, discreet fuchsia stationery. High-end documentary editorial photography. Not a named or actual company team, no logo or claim of an AMAFH event."
+    },
+    {
+      "index": 23,
+      "key": "brand",
+      "kind": "sculpture",
+      "scene": "Create an exceptionally art-directed abstract brand sculpture photograph for a premium Dubai recruitment website. One continuous wide folded ribbon in lacquered fuchsia pink and deep magenta, forming an ascending open arch with a triangular negative space. It is an abstract sculpture, not a letter, logo or replacement for supplied brand artwork. Place it on a matte warm-ivory architectural plinth against an unbroken charcoal studio surface. Strong tasteful directional studio light, delicate material reflections, precise folds, tactile photorealistic rendering and balanced negative space. A sophisticated physical object, no floating blobs, no blue, no text, no watermark. Landscape 3:2."
+    }
+  ]
+}

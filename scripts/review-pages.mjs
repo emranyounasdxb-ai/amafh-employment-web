@@ -35,6 +35,23 @@ const routes = [
 await mkdir("artifacts/pages", { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const report = [];
+async function loadImages(page) {
+  return page.evaluate(async () => {
+    await Promise.all(
+      [...document.images].map(async (image) => {
+        image.loading = "eager";
+        try {
+          await image.decode();
+        } catch {
+          /* Collected below. */
+        }
+      }),
+    );
+    return [...document.images]
+      .filter((image) => !image.naturalWidth)
+      .map((image) => image.getAttribute("src"));
+  });
+}
 try {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 900 },
@@ -43,6 +60,7 @@ try {
   for (const route of routes) {
     const response = await page.goto(origin + route);
     await page.evaluate(() => document.fonts.ready);
+    const brokenImages = await loadImages(page);
     const result = await page.evaluate(() => {
       const main = document.querySelector("main");
       // biome-ignore lint/performance/useDomNodeTextContent: Review visible copy, excluding scripts and closed disclosures.
@@ -59,12 +77,13 @@ try {
         overflow: document.documentElement.scrollWidth > innerWidth,
       };
     });
-    report.push({ route, status: response.status(), ...result });
+    report.push({ route, status: response.status(), brokenImages, ...result });
     if (
       response.status() !== 200 ||
       result.headings.length !== 1 ||
       result.emDashes ||
       result.filler.length ||
+      brokenImages.length ||
       result.overflow
     )
       throw new Error(`Page review failed: ${route}`);
@@ -103,6 +122,7 @@ try {
       await page.goto(origin + route);
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth))
         throw new Error(`Horizontal overflow: ${width}px ${route}`);
+      if (width === 375) await loadImages(page);
       if (width === 375)
         await page.screenshot({
           path: `artifacts/pages/${route.replaceAll("/", "-") || "home"}-mobile.png`,

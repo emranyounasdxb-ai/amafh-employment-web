@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { CookiePreferences } from "@/components/cookie-preferences";
+import { PageHero } from "@/components/page-hero";
+import { PageSections } from "@/components/page-sections";
 export const metadata = {
   title: "Cookies Policy",
   description: "How AMAFH Employment uses essential cookies for portal accounts and security.",
@@ -7,11 +9,12 @@ export const metadata = {
 };
 export default function Cookies() {
   return (
-    <article className="page container">
-      <div className="page-intro">
-        <h1>Cookies Policy</h1>
-        <p>How cookies support your AMAFH account and what you can control.</p>
-      </div>
+    <article className="page container public-page">
+      <PageHero
+        title="Cookies Policy"
+        description="How cookies support your AMAFH account, why they are used and the choices available in your browser."
+        section="cookies-policy"
+      />
       <div className="prose legal">
         <h2>What cookies do</h2>
         <p>
@@ -46,6 +49,26 @@ export default function Cookies() {
           <Link href="/policy-library">Policy Library</Link>.
         </p>
       </div>
+      <PageSections
+        sections={[
+          {
+            title: "Using a shared computer or phone.",
+            image: "privacy",
+            paragraphs: [
+              "Sign out after using the portal on a shared device. Closing a browser tab does not always end a signed in session. Your browser may also remember information you have entered if you have chosen to save it.",
+              "You can review and delete website data in your browser settings. If essential cookies are blocked, the account may be unable to keep a session open. Public pages can still provide information, but protected account features need a working sign in session.",
+            ],
+          },
+          {
+            title: "What the preferences panel shows.",
+            image: "technology",
+            paragraphs: [
+              "Cookie Preferences explains the current use of essential cookies and shows that optional cookies are not used. It does not offer an advertising or analytics toggle for tools that are not installed.",
+              "This notice and the preferences panel should be reviewed before new tracking tools are introduced. Read the Privacy Policy for information about account records and recruitment data, which are separate from the cookies held in your browser.",
+            ],
+          },
+        ]}
+      />
     </article>
   );
 }

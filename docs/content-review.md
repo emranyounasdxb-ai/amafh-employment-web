@@ -38,3 +38,20 @@ have not been supplied. They must not be invented in the policy pages.
 There are no real published vacancy descriptions to rewrite yet. Job content will
 come from the AMAFH team and must follow the same writing guide. The site makes no
 placement promise, invented client claim or guaranteed search ranking claim.
+
+## Expanded pages
+
+Service and industry pages now include detailed work briefs, practical responsibilities,
+preparation guidance and questions specific to the service or operating environment.
+The company, employer, contact, FAQ, privacy, terms, cookie and job search pages also
+include more detail. Content follows the page's purpose instead of a target word count.
+Account screens explain verification, private credentials and where to find help.
+
+All 32 policy drafts now have separate supporting sections. Evidence pages explain
+the records still needed rather than presenting an invented certificate. The local
+database rewrite updates draft records only and records the version as Draft 3.
+Public visibility and publication states are preserved.
+
+The custom Higgsfield imagery is illustrative. It is not presented as company staff,
+premises, completed assignments, events or proof of a policy outcome. The supplied
+AMAFH logo remains the source of the brand artwork.

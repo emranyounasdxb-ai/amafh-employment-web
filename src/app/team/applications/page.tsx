@@ -1,5 +1,6 @@
 import { and, count, desc, eq, like, or } from "drizzle-orm";
 import Link from "next/link";
+import { ThemedSelect } from "@/components/themed-select";
 import { Empty, Workspace } from "@/components/workspace";
 import { db } from "@/db";
 import * as s from "@/db/schema";
@@ -51,14 +52,17 @@ export default async function Applications({
           Candidate or role
           <input name="q" defaultValue={p.q} maxLength={100} />
         </label>
-        <label className="field">
+        <label className="field" htmlFor="filter-stage">
           Application stage
-          <select name="status" defaultValue={p.status || ""}>
-            <option value="">All stages</option>
-            {applicationStatuses.map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
+          <ThemedSelect
+            id="filter-stage"
+            key={p.status || ""}
+            name="status"
+            label="Application stage"
+            defaultValue={p.status || ""}
+            placeholder="All stages"
+            options={applicationStatuses.map((s) => ({ value: s, label: s }))}
+          />
         </label>
         <button className="button" type="submit">
           Find applications

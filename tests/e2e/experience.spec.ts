@@ -1,0 +1,65 @@
+import { expect, test } from "@playwright/test";
+
+test("slideshow can advance, pause and be used with reduced motion", async ({ page }) => {
+  await page.goto("/");
+  await page.mouse.move(0, 0);
+  await expect(page.locator("h1")).toContainText("Good work.");
+  await expect(page.locator("h1")).toContainText("Your people.", { timeout: 12000 });
+  await page.getByRole("button", { name: "Pause slideshow", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Play slideshow", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Next slide", exact: true }).click();
+  await expect(page.locator("h1")).toContainText("More to hiring.");
+  await page.getByRole("button", { name: "Previous slide", exact: true }).click();
+  await expect(page.locator("h1")).toContainText("Your people.");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const heading = page.locator(".heading-mask > span").first();
+  await expect(heading).toBeVisible();
+  expect(await heading.evaluate((element) => getComputedStyle(element).animationName)).toBe("none");
+  await page.getByRole("button", { name: "Next slide", exact: true }).click();
+  await expect(page.locator("h1")).toContainText("Your people.");
+});
+
+test("themed filters support keyboard input, submission and clearing", async ({ page }) => {
+  await page.goto("/jobs");
+  const workplace = page.getByRole("combobox", { name: "Workplace", exact: true });
+  await workplace.focus();
+  await workplace.press("ArrowDown");
+  await expect(page.getByRole("listbox")).toBeVisible();
+  await page.keyboard.press("End");
+  await page.keyboard.press("Enter");
+  await expect(workplace).toContainText("Hybrid");
+  await page.getByRole("button", { name: "Update results", exact: true }).click();
+  await expect(page).toHaveURL(/workplace=Hybrid/);
+  await expect(workplace).toContainText("Hybrid");
+  await page.getByRole("link", { name: "Clear filters", exact: true }).click();
+  await expect(page).toHaveURL("/jobs");
+  await expect(workplace).toContainText("All workplaces");
+  await page.setViewportSize({ width: 320, height: 812 });
+  await workplace.click();
+  const bounds = await page.getByRole("listbox").boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320);
+  await page.keyboard.press("Escape");
+  await expect(workplace).toBeFocused();
+});
+
+test("scroll reveals expose useful content and the industry carousel moves", async ({ page }) => {
+  await page.goto("/");
+  const story = page.getByRole("heading", {
+    name: "And a new beginning behind every hire.",
+    exact: false,
+  });
+  await story.scrollIntoViewIfNeeded();
+  await expect(story).toBeVisible();
+  const rail = page.locator(".sector-rail");
+  await rail.scrollIntoViewIfNeeded();
+  const before = await rail.evaluate((element) => element.scrollLeft);
+  await page.getByRole("button", { name: "Next industries", exact: true }).click();
+  await expect.poll(() => rail.evaluate((element) => element.scrollLeft)).toBeGreaterThan(before);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Find jobs", exact: true })).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

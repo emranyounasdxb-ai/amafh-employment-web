@@ -1,159 +1,381 @@
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Briefcase,
+  Check,
+  FileText,
+  MagnifyingGlass,
+  UserCircle,
+} from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
+import { HeroSlider } from "@/components/hero-slider";
+import { IndustryRail } from "@/components/industry-rail";
 import { JobList } from "@/components/job-list";
 import { Tagline } from "@/components/reveal";
 import { Search } from "@/components/search";
 import { listJobs } from "@/lib/catalogue";
+import { faq, services } from "@/lib/content";
+import { scene } from "@/lib/imagery";
+
 export const dynamic = "force-dynamic";
 export const metadata = { alternates: { canonical: "/" } };
-const faq = [
-  [
-    "How do I apply for a job?",
-    "Create an account and verify your email. Save your profile and CV, then apply from the job page.",
-  ],
-  [
-    "Which CV files can I upload?",
-    "Use a PDF or DOCX document up to 8 MB. Check that your phone number and experience are current.",
-  ],
-  [
-    "Can I track an application?",
-    "Yes. Your dashboard shows application updates and interview details.",
-  ],
-  [
-    "Who can see my CV?",
-    "You and the authorised AMAFH recruitment team can access it. Your CV is not a public file.",
-  ],
-  [
-    "How can my company request staff?",
-    "Register your company and wait for account approval. You can then send a hiring request from your employer workspace.",
-  ],
-  [
-    "Who publishes vacancies?",
-    "AMAFH prepares each vacancy. An administrator checks the details before publishing it.",
-  ],
-];
+
 export default async function Home() {
   const { rows } = await listJobs();
   return (
-    <>
-      <section className="hero container">
-        <div className="intro-grid">
-          <div className="intro-copy">
-            <h1>
-              Your next role
-              <br />
-              starts here.
-            </h1>
-            <p>Explore UAE jobs, apply online and track every application.</p>
-          </div>
-          <figure className="hero-photo">
-            <Image
-              src="/images/workplace.jpg"
-              alt="Colleagues working together in a shared office"
-              width={900}
-              height={700}
-              priority
-              sizes="(max-width: 760px) 100vw, 42vw"
-            />
-          </figure>
-        </div>
+    <div className="home-experience">
+      <HeroSlider>
         <Search />
-        <div className="hero-bottom">
-          <p>Recruitment managed by the AMAFH team.</p>
-          <p>Vacancies across the United Arab Emirates.</p>
-        </div>
-      </section>
-      <section className="vacancy-section container">
-        <div className="section-head">
-          <h2>Jobs open for applications.</h2>
-          <Link href="/jobs" className="text-link">
-            View all vacancies
-          </Link>
-        </div>
-        <JobList rows={rows.slice(0, 4)} />
-        <div className="location-links">
-          <span>Explore by location</span>
-          {["Dubai", "Abu Dhabi", "Sharjah"].map((e) => (
-            <Link href={`/jobs?emirate=${encodeURIComponent(e)}`} key={e}>
-              {e}
-            </Link>
+      </HeroSlider>
+      <div className="location-ribbon">
+        <div className="location-ribbon-track" aria-hidden="true">
+          {[0, 1, 2].map((set) => (
+            <span className="ribbon-set" key={set}>
+              {["Dubai", "Abu Dhabi", "Sharjah", "Across the UAE"].map((place) => (
+                <span key={place}>
+                  {place}
+                  <span className="ribbon-cross">✳</span>
+                </span>
+              ))}
+            </span>
           ))}
         </div>
-      </section>
-      <section className="process-section">
-        <div className="container process-grid">
-          <div>
-            <h2>
-              Apply online.
+        <span className="sr-only">Dubai, Abu Dhabi, Sharjah and across the UAE.</span>
+      </div>
+      <section className="people-story container section-space" aria-labelledby="people-heading">
+        <div className="story-images" data-reveal="scale">
+          <div className="story-photo" data-parallax>
+            <Image
+              src="/images/career-portrait.jpg"
+              alt="A professional in her workplace"
+              fill
+              sizes="(max-width: 760px) 75vw, 34vw"
+            />
+          </div>
+          <div className="story-photo-small">
+            <Image
+              src="/images/people-at-work.jpg"
+              alt="People discussing their work together"
+              fill
+              sizes="(max-width: 760px) 45vw, 22vw"
+            />
+          </div>
+          <div className="story-stamp" aria-hidden="true">
+            <img src="/brand/mark.svg" alt="" width="52" height="52" />
+            <span>
+              People first.
               <br />
-              Know where you stand.
-            </h2>
-            <Link href="/register" className="text-link">
-              Create your profile
+              Always forward.
+            </span>
+          </div>
+          <span className="story-corner" aria-hidden="true" />
+        </div>
+        <div className="story-copy" data-reveal="up">
+          <p className="section-label">There’s a person behind every CV.</p>
+          <h2 id="people-heading">
+            And a new beginning
+            <br />
+            <span className="muted-heading">behind every hire.</span>
+          </h2>
+          <p>
+            Work is a big part of life. Finding the right people matters just as much to the team on
+            the other side of the desk.
+          </p>
+          <p>
+            At AMAFH, we bring both sides together. A clear brief. A considered application. A
+            conversation about what comes next.
+          </p>
+          <Link href="/about" className="text-link">
+            Get to know AMAFH
+            <ArrowUpRight size={22} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+      <section
+        className="vacancy-section section-space"
+        id="opportunities"
+        aria-labelledby="vacancies-heading"
+      >
+        <div className="container">
+          <div className="section-head" data-reveal="up">
+            <div>
+              <p className="section-label">Your next move</p>
+              <h2 id="vacancies-heading">
+                Find work that
+                <br />
+                <span className="muted-heading">fits your experience.</span>
+              </h2>
+            </div>
+            <Link href="/jobs" className="button quiet">
+              Explore all jobs
+              <ArrowUpRight size={22} aria-hidden="true" />
             </Link>
           </div>
-          <ol className="process-list">
-            <li>
-              <h3>Save your profile and CV.</h3>
-              <p>Add your experience, skills and contact details.</p>
-            </li>
-            <li>
-              <h3>Apply for a suitable role.</h3>
-              <p>Read the job details before you apply.</p>
-            </li>
-            <li>
-              <h3>Check your progress.</h3>
-              <p>Check application updates and interview details.</p>
-            </li>
+          {rows.length ? (
+            <div data-reveal="up">
+              <JobList rows={rows.slice(0, 4)} />
+            </div>
+          ) : (
+            <div className="opportunity-empty" data-reveal="up">
+              <div className="opportunity-graphic" aria-hidden="true">
+                <Image
+                  src={scene("candidate").src}
+                  alt=""
+                  fill
+                  sizes="(max-width: 760px) 80vw, 240px"
+                />
+                <div className="graphic-ring" />
+                <div className="graphic-ring ring-two" />
+                <Briefcase size={52} weight="light" />
+                <span className="graphic-spark">+</span>
+              </div>
+              <div>
+                <h3>Your next opportunity starts with a profile.</h3>
+                <p>
+                  There are no open vacancies right now. Save your CV and experience so you’re ready
+                  when a suitable role appears.
+                </p>
+                <Link href="/register" className="text-link">
+                  Create your profile
+                  <ArrowUpRight size={22} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          )}
+          <div className="location-links" data-reveal="up">
+            <span>Where will your next chapter be?</span>
+            {["Dubai", "Abu Dhabi", "Sharjah"].map((emirate) => (
+              <Link href={`/jobs?emirate=${encodeURIComponent(emirate)}`} key={emirate}>
+                {emirate}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section
+        className="services-showcase container section-space"
+        aria-labelledby="services-heading"
+      >
+        <div className="service-visual" data-reveal="scale">
+          <Image
+            src="/images/working-together.jpg"
+            alt="Colleagues working side by side"
+            fill
+            sizes="(max-width: 760px) 100vw, 42vw"
+          />
+          <span className="service-image-label">
+            Good people.
+            <br />A stronger business.
+          </span>
+          <div className="service-visual-mark" aria-hidden="true">
+            <img src="/brand/mark.svg" alt="" width="110" height="110" />
+          </div>
+        </div>
+        <div className="service-showcase-copy" data-reveal="up">
+          <p className="section-label">For the work ahead</p>
+          <h2 id="services-heading">
+            The people side
+            <br />
+            <span className="muted-heading">of your business.</span>
+          </h2>
+          <p>From your next hire to everyday HR work. Start with what your business needs.</p>
+          <div className="service-link-list">
+            {services.map((service, index) => (
+              <Link href={`/services/${service.slug}`} key={service.slug}>
+                <span className="service-link-number">0{index + 1}</span>
+                <span>{service.title}</span>
+                <ArrowUpRight size={24} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <IndustryRail />
+      <section
+        className="candidate-journey container section-space"
+        aria-labelledby="journey-heading"
+      >
+        <div className="journey-heading" data-reveal="up">
+          <p className="section-label">A little preparation. A clear next step.</p>
+          <h2 id="journey-heading">
+            You bring the experience.
+            <br />
+            <span className="muted-heading">We bring it together.</span>
+          </h2>
+          <Link href="/register" className="text-link">
+            Create your candidate account
+            <ArrowUpRight size={22} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="journey-layout">
+          <div className="journey-graphic" data-reveal="scale">
+            <Image
+              className="journey-context-image"
+              src={scene("candidate").src}
+              alt={scene("candidate").alt}
+              fill
+              sizes="(max-width: 760px) 100vw, 42vw"
+            />
+            <div className="profile-preview">
+              <div className="preview-top">
+                <img src="/brand/mark.svg" width="36" height="36" alt="" />
+                <span>Your candidate space</span>
+                <span className="preview-check">
+                  <Check size={18} aria-hidden="true" />
+                </span>
+              </div>
+              <div className="preview-person">
+                <UserCircle size={64} weight="light" aria-hidden="true" />
+                <div>
+                  <strong>
+                    Your experience.
+                    <br />
+                    All in one place.
+                  </strong>
+                  <span>Ready for your next application.</span>
+                </div>
+              </div>
+              <div className="preview-document">
+                <FileText size={32} weight="light" aria-hidden="true" />
+                <div>
+                  <strong>Your CV</strong>
+                  <span>PDF or DOCX</span>
+                </div>
+                <span>8 MB max</span>
+              </div>
+              <div className="preview-feature">
+                <Check size={18} aria-hidden="true" />A private profile for your job search.
+              </div>
+            </div>
+            <div className="journey-floating-label">
+              <MagnifyingGlass size={22} aria-hidden="true" />
+              <span>Find a role that fits.</span>
+            </div>
+            <svg className="journey-connector" viewBox="0 0 500 420" fill="none" aria-hidden="true">
+              <path d="M40 20C-30 145 76 390 320 345C490 314 445 105 330 143C231 176 365 281 500 206" />
+            </svg>
+          </div>
+          <ol className="journey-steps">
+            {[
+              [
+                "A profile that tells your story.",
+                "Add your skills, experience and CV. Keep your contact details up to date.",
+              ],
+              [
+                "A role worth applying for.",
+                "Read the work, location and requirements. Apply when the role fits your experience.",
+              ],
+              [
+                "Your progress, in one place.",
+                "Follow application updates and interview details from your candidate dashboard.",
+              ],
+            ].map(([title, description], index) => (
+              <li key={title} data-reveal="up">
+                <span className="journey-step-number">0{index + 1}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+                <ArrowDown size={24} aria-hidden="true" />
+              </li>
+            ))}
           </ol>
         </div>
       </section>
-      <section className="tagline-section container">
-        <Tagline />
-        <div>
-          <p>Keep your CV ready. Follow each application.</p>
-          <Link className="text-link" href="/jobs">
-            Browse current jobs
-          </Link>
-        </div>
-      </section>
-      <section className="employer-band container">
-        <h2>
-          Have a role
-          <br />
-          to fill?
-        </h2>
-        <div>
-          <p>
-            Tell us who you need and where they will work. AMAFH manages the vacancy and
-            applications.
+      <section className="statement-section">
+        <div className="container">
+          <p className="section-label" data-reveal="up">
+            Your experience deserves a place.
           </p>
-          <Link href="/employers" className="button quiet">
-            Request staff
-          </Link>
+          <Tagline />
+          <div className="statement-bottom" data-reveal="up">
+            <p>
+              One profile. Every application.
+              <br />A clearer view of what comes next.
+            </p>
+            <Link href="/register" className="round-button" aria-label="Create your profile">
+              <ArrowUpRight size={32} />
+            </Link>
+          </div>
+          <div className="statement-outline" aria-hidden="true" />
+          <img
+            className="statement-brand-image"
+            src="/brand/mark-web.png"
+            alt=""
+            width="512"
+            height="512"
+          />
         </div>
       </section>
-      <section className="faq-section container">
-        <h2>Questions before you apply.</h2>
-        <div>
-          {faq.map(([q, a]) => (
-            <details key={q}>
-              <summary>{q}</summary>
-              <p>{a}</p>
+      <section
+        className="employer-feature container section-space"
+        aria-labelledby="employer-heading"
+      >
+        <div className="employer-copy" data-reveal="up">
+          <p className="section-label">Good teams don’t happen by chance.</p>
+          <h2 id="employer-heading">
+            Who’s next
+            <br />
+            <span>on your team?</span>
+          </h2>
+          <p>
+            Tell us about the role, the work and the people you need. We’ll start with your brief.
+          </p>
+          <Link className="button" href="/employers">
+            Let’s talk hiring
+            <ArrowUpRight size={22} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="employer-feature-image" data-reveal="scale">
+          <Image
+            src="/images/people-at-work.jpg"
+            alt="A group of colleagues in conversation"
+            fill
+            sizes="(max-width: 760px) 100vw, 50vw"
+          />
+          <span className="image-cross" aria-hidden="true" />
+          <span className="employer-image-caption">
+            A new hire.
+            <br />A new possibility.
+          </span>
+        </div>
+      </section>
+      <section className="faq-section container section-space">
+        <div data-reveal="up">
+          <div className="home-faq-image">
+            <Image
+              src={scene("contact").src}
+              alt={scene("contact").alt}
+              fill
+              sizes="(max-width: 760px) 100vw, 35vw"
+            />
+          </div>
+          <p className="section-label">Before you make your move</p>
+          <h2>
+            A few things
+            <br />
+            <span className="muted-heading">you might be wondering.</span>
+          </h2>
+          <Link href="/faq" className="text-link">
+            All your questions
+            <ArrowUpRight size={22} aria-hidden="true" />
+          </Link>
+        </div>
+        <div data-reveal="up">
+          {faq.slice(0, 6).map(([question, answer], index) => (
+            <details key={question}>
+              <summary>
+                <span className="faq-number">0{index + 1}</span>
+                {question}
+                <span className="faq-plus" aria-hidden="true" />
+              </summary>
+              <p>{answer}</p>
             </details>
           ))}
         </div>
       </section>
-      <section className="closing container">
-        <h2>
-          Find your next role
-          <br />
-          in the UAE.
-        </h2>
-        <Link className="button" href="/jobs">
-          Find jobs
-        </Link>
-      </section>
-    </>
+    </div>
   );
 }

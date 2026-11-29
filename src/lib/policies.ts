@@ -1,3 +1,4 @@
+import { policyDetail } from "./policy-detail";
 import { policyDrafts } from "./policy-drafts";
 export const policyCategories = [
   "Corporate Responsibility Policies",
@@ -50,5 +51,8 @@ export function draftPolicyBody(title: string, _category: string) {
   const index = policyCatalogue.findIndex(([, name]) => name === title);
   if (index < 0 || !policyDrafts[index])
     throw new Error("A separate content draft is required for this policy page.");
-  return policyDrafts[index];
+  return [
+    policyDrafts[index],
+    ...(policyDetail[index] || []).map((section) => `## ${section.heading}\n\n${section.text}`),
+  ].join("\n\n");
 }

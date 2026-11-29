@@ -22,7 +22,7 @@ vector tracing. The website favicon uses the supplied A mark.
 | Brand pink     | #F633A3 | Supplied artwork reference and large decorative details |
 | Action magenta | #A20B70 | Accessible filled controls with white text              |
 | Ink            | #202020 | Primary type                                            |
-| Paper          | #F8F7F5 | Main surface                                            |
+| Paper          | #FAF9F6 | Main surface                                            |
 | White          | #FFFFFF | Fields and navigation                                   |
 | Muted ink      | #59545A | Supporting text                                         |
 | Rule           | #D4CCD2 | Nonessential separators                                 |
@@ -36,13 +36,20 @@ a replacement colour for the logo. All live UI colours resolve from CSS tokens.
 Manrope is the only interface font, weights 400, 600 and 700. Headings use sentence
 case. Type follows the Tailwind default scale. Space follows the user approved
 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80 and 96 pixel scale. Large headings carry
-the visual identity; job listings use a compact editorial index, not promotional
-cards. Controls have visible keyboard focus, a minimum 48 pixel touch target,
+the visual identity. Photographic compositions pair warm paper with charcoal and
+pink. Job listings remain readable and practical. Controls have visible keyboard focus,
 honest pending states and specific inline errors.
 
 Use a flat light canvas and restrained magenta. Dark sections use #181818.
 Background gradients, fake proof, decorative status dots and stock counters are
 excluded. Motion is limited to transform and opacity with reduced motion support.
+
+The current custom direction adds large editorial photographs, cut corner and arch
+compositions, small branded details and a three scene slideshow. Hero text arrives
+in masked lines. Scroll reveals play once. Moving content pauses for reduced motion.
+Bright pink controls use dark text; the deeper magenta is used for small text and focus.
+Dropdown menus use the same paper, pink selection, radius and typography as the rest
+of the interface. Native keyboard and form behavior is handled by Radix Select.
 
 ## Voice
 

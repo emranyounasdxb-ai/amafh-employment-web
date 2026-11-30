@@ -2,6 +2,7 @@
 """Pull verified main commits into isolated releases. Run as the cPanel owner."""
 import datetime
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -23,8 +24,12 @@ LIVE = "https://amafhemployment.ae"
 
 
 def run(args, cwd=None, env=None):
-    return subprocess.check_output(args, cwd=str(cwd or REPO), env=env,
-                                   stderr=subprocess.STDOUT).decode().strip()
+    try:
+        return subprocess.check_output(args, cwd=str(cwd or REPO), env=env,
+                                       stderr=subprocess.STDOUT).decode().strip()
+    except subprocess.CalledProcessError as error:
+        (STATE / "logs/last-command.log").write_bytes(error.output)
+        raise
 
 
 def request_json(url):
@@ -39,6 +44,27 @@ def ci_passed(sha):
     return any(r["head_sha"] == sha and r["event"] == "push"
                and r["status"] == "completed" and r["conclusion"] == "success"
                for r in request_json(url)["workflow_runs"])
+
+
+def install_build(sha, release):
+    artifact = request_json(API + "/releases/tags/deploy-" + sha)
+    asset = next(a for a in artifact["assets"] if a["name"] == "amafh-next-build.tgz")
+    digest = asset.get("digest", "")
+    if not re.fullmatch(r"sha256:[a-f0-9]{64}", digest):
+        raise RuntimeError("Build checksum is missing")
+    archive = release / "amafh-next-build.tgz"
+    hasher = hashlib.sha256()
+    with urllib.request.urlopen(asset["browser_download_url"], timeout=120) as response:
+        with archive.open("wb") as output:
+            while True:
+                chunk = response.read(1024 * 1024)
+                if not chunk:
+                    break
+                output.write(chunk)
+                hasher.update(chunk)
+    if hasher.hexdigest() != digest.split(":")[1]:
+        raise RuntimeError("Build checksum does not match GitHub")
+    run(["tar", "-xzf", str(archive), "-C", str(release)], cwd=release)
 
 
 def link(target, destination):
@@ -62,6 +88,8 @@ def healthy(base, sha, seconds=60):
 
 
 def deploy():
+    if (STATE / "paused").exists():
+        return
     if run(["git", "remote", "get-url", "origin"]) != REMOTE:
         raise RuntimeError("Unexpected source repository")
     run(["git", "fetch", "--quiet", "origin", "main"])
@@ -72,6 +100,12 @@ def deploy():
     previous = current.resolve() if current.is_symlink() else None
     if previous and previous.name.startswith(sha + "-"):
         return
+    poll = STATE / "ci-poll.json"
+    if poll.exists():
+        last = json.loads(poll.read_text())
+        if last.get("sha") == sha and time.time() - last.get("time", 0) < 120:
+            return
+    poll.write_text(json.dumps({"sha": sha, "time": time.time()}))
     if not ci_passed(sha):
         print("Waiting for successful Portal checks: " + sha, flush=True)
         return
@@ -86,8 +120,9 @@ def deploy():
         raise RuntimeError("Source export failed")
     os.symlink(str(STATE / "production.env"), str(release / ".env"))
     env = dict(os.environ, NODE_ENV="production", NEXT_TELEMETRY_DISABLED="1")
+    install_build(sha, release)
     for args in (["npm", "ci", "--include=dev", "--no-audit", "--no-fund"],
-                 ["npm", "run", "build"], ["npm", "run", "db:migrate"],
+                 ["npm", "run", "db:migrate"],
                  ["npm", "run", "policies:seed"]):
         print(run(args, cwd=release, env=env), flush=True)
     with socket.socket() as sock:

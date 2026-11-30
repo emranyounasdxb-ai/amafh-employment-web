@@ -59,16 +59,17 @@ export function inspectCv(data: Buffer, name: string) {
   return { ext, mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
 }
 async function scan(data: Buffer): Promise<string> {
-  if (!process.env.CLAMAV_HOST) {
+  if (!process.env.CLAMAV_HOST && !process.env.CLAMAV_SOCKET) {
     if (process.env.NODE_ENV === "production" || process.env.REQUIRE_CV_SCAN === "true")
       throw new Error("CV scanning is unavailable. Try uploading again later.");
     return "unscanned-local";
   }
   return new Promise((resolve, reject) => {
-    const socket = net.createConnection({
-      host: process.env.CLAMAV_HOST,
-      port: Number(process.env.CLAMAV_PORT || 3310),
-    });
+    const socket = net.createConnection(
+      process.env.CLAMAV_SOCKET
+        ? { path: process.env.CLAMAV_SOCKET }
+        : { host: process.env.CLAMAV_HOST, port: Number(process.env.CLAMAV_PORT || 3310) },
+    );
     let response = "";
     socket.setTimeout(30000, () => socket.destroy(new Error("CV scan timed out.")));
     socket.on("error", () => reject(new Error("CV scanning is unavailable. Try again later.")));

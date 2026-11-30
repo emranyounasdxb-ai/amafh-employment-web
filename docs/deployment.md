@@ -40,18 +40,18 @@ approval. Certification pages need source evidence.
 
 Paths are relative to `/home/amafhemployment`:
 
-| Path | Purpose |
-| --- | --- |
-| `repositories/amafh-employment-web` | GitHub source clone |
-| `amafh-portal/app.js` | Fixed Passenger bootstrap |
-| `amafh-portal/tmp/restart.txt` | Passenger restart signal |
-| `amafh-deploy/releases/<commit>-<time>` | Source, dependencies and built application |
-| `amafh-deploy/current` | Active release symlink |
-| `amafh-deploy/previous` | Previous working release symlink |
-| `amafh-deploy/production.env` | Owner-only production secrets |
-| `amafh-deploy/logs` | Private deployment, smoke and worker logs |
-| `amafh-deploy/clamav` | App-only scanner, signatures and private Unix socket |
-| `amafh-portal-private/uploads` | Private candidate documents |
+| Path                                    | Purpose                                              |
+| --------------------------------------- | ---------------------------------------------------- |
+| `repositories/amafh-employment-web`     | GitHub source clone                                  |
+| `amafh-portal/app.js`                   | Fixed Passenger bootstrap                            |
+| `amafh-portal/tmp/restart.txt`          | Passenger restart signal                             |
+| `amafh-deploy/releases/<commit>-<time>` | Source, dependencies and built application           |
+| `amafh-deploy/current`                  | Active release symlink                               |
+| `amafh-deploy/previous`                 | Previous working release symlink                     |
+| `amafh-deploy/production.env`           | Owner-only production secrets                        |
+| `amafh-deploy/logs`                     | Private deployment, smoke and worker logs            |
+| `amafh-deploy/clamav`                   | App-only scanner, signatures and private Unix socket |
+| `amafh-portal-private/uploads`          | Private candidate documents                          |
 
 The dedicated database and its user are both named `amafhemployment_portal`.
 That user has access only to this portal database. The existing WordPress

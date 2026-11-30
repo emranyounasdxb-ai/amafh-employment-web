@@ -5,7 +5,7 @@
   "type": "module",
   "description": "AMAFH Employment recruitment and candidate portal",
   "engines": {
-    "node": ">=26.13.1 <27"
+    "node": ">=24.22.3 <27"
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",

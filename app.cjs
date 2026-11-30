@@ -7,7 +7,10 @@ const handle = app.getRequestHandler();
 app
   .prepare()
   .then(() => {
-    const server = createServer((request, response) => handle(request, response));
+    const server = createServer((request, response) => {
+      response.setHeader("X-AMAFH-Release", process.env.AMAFH_RELEASE || "local");
+      return handle(request, response);
+    });
     // Passenger hooks into listen(); a numeric port is used for ordinary Node hosting.
     const port = Number.parseInt(process.env.PORT || "3000", 10);
     if (!Number.isInteger(port) || port < 1 || port > 65535)

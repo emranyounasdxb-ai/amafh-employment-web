@@ -5,17 +5,20 @@ const { db, pool } = await import("../src/db");
 const { outbox, jobAlert, user, job, company } = await import("../src/db/schema");
 const { and, eq, lte, gt, like, or, isNull } = await import("drizzle-orm");
 const { default: nodemailer } = await import("nodemailer");
-const transport = nodemailer.createTransport({
-  connectionTimeout: 15000,
-  greetingTimeout: 10000,
-  socketTimeout: 30000,
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT || 587),
-  secure: process.env.SMTP_SECURE === "true",
-  ...(process.env.SMTP_USER
-    ? { auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD } }
-    : {}),
-});
+const transport =
+  process.env.MAIL_TRANSPORT === "sendmail"
+    ? nodemailer.createTransport({ sendmail: true, newline: "unix", path: "/usr/sbin/sendmail" })
+    : nodemailer.createTransport({
+        connectionTimeout: 15000,
+        greetingTimeout: 10000,
+        socketTimeout: 30000,
+        host: process.env.SMTP_HOST,
+        port: Number(process.env.SMTP_PORT || 587),
+        secure: process.env.SMTP_SECURE === "true",
+        ...(process.env.SMTP_USER
+          ? { auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD } }
+          : {}),
+      });
 const due = new Date(Date.now() - 86400000);
 const alerts = await db
   .select({ id: jobAlert.id })

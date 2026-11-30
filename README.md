@@ -4,11 +4,13 @@ An English recruitment website and job portal for AMAFH Employment Services L.L.
 Jobs are managed by the AMAFH team. Companies register for free, receive account
 approval and submit hiring requests. They cannot publish jobs themselves.
 
-The application is local. Production deployment is not configured.
+The cPanel deployment uses verified GitHub builds and an isolated Passenger app.
+See [deployment operations](docs/deployment.md) for paths, checks and rollback.
 
 ## Run locally
 
-Use Node.js 26.13.1 LTS and Docker Desktop. This workspace has an isolated
+Use Node.js 26.13.1 LTS and Docker Desktop locally. CI also tests the hosting
+runtime, Node.js 24.22.3 LTS. This workspace has an isolated
 database, a local Mailpit inbox and a ClamAV scanner. On this computer, start the app with:
 
 ```powershell

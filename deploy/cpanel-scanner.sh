@@ -4,6 +4,7 @@ umask 077
 export PATH=/bin:/usr/bin:/usr/local/bin
 scanner="$HOME/amafh-deploy/clamav"
 export LD_LIBRARY_PATH="$scanner/usr/local/lib64:$scanner/usr/local/lib"
+export CVD_CERTS_DIR="$scanner/usr/local/etc/certs"
 exec 9>"$scanner/supervisor.lock"
 flock -n 9 || exit 0
 if ! python3 - "$scanner/clamd.sock" 2>/dev/null <<'PY'

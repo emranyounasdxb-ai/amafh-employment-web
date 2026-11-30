@@ -77,7 +77,9 @@ def healthy(base, sha, seconds=60):
     until = time.time() + seconds
     while time.time() < until:
         try:
-            with urllib.request.urlopen(base + "/api/health", timeout=10) as response:
+            request = urllib.request.Request(base + "/api/health", headers={
+                "User-Agent": "AMAFH-Health-Check/1.0"})
+            with urllib.request.urlopen(request, timeout=10) as response:
                 if (response.status == 200 and response.headers.get("X-AMAFH-Release") == sha
                         and json.load(response).get("status") == "ok"):
                     return True
